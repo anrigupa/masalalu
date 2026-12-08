@@ -1,0 +1,3224 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Sejarah Interaktif: Menjelajahi Masa Lalu — SMA Negeri 2 Pangkep</title>
+  <!-- Google Fonts dengan fallback sistem untuk mode offline -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Open+Sans:wght@400;600;700&family=Poppins:wght@500;600;700;800&display=swap" rel="stylesheet" />
+
+  <style>
+    :root {
+      --maroon: #8B1E1E;
+      --maroon-dark: #631212;
+      --maroon-soft: #FDF2F2;
+      --cream: #FAF6F0;
+      --cream-dark: #EDE4D5;
+      --brown: #3E2723;
+      --brown-soft: #6D4C41;
+      --gold: #C59B27;
+      --gold-light: #FBF3D5;
+      --gold-dark: #9B7716;
+      --white: #FFFFFF;
+      --success: #1B7A43;
+      --success-bg: #E7F6ED;
+      --danger: #B71C1C;
+      --danger-bg: #FDECEA;
+      --shadow-sm: 0 4px 12px rgba(62, 39, 35, 0.08);
+      --shadow-md: 0 10px 26px rgba(62, 39, 35, 0.12);
+      --shadow-lg: 0 16px 40px rgba(62, 39, 35, 0.16);
+      --radius-md: 14px;
+      --radius-lg: 20px;
+      --font-scale: 1;
+      --font-heading: 'Poppins', 'Segoe UI', system-ui, -apple-system, sans-serif;
+      --font-body: 'Open Sans', 'Segoe UI', system-ui, -apple-system, sans-serif;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      -webkit-tap-highlight-color: rgba(197, 155, 39, 0.25);
+    }
+
+    html {
+      font-size: calc(19px * var(--font-scale));
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: var(--font-body);
+      background-color: var(--cream);
+      color: var(--brown);
+      line-height: 1.65;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      background-image:
+        radial-gradient(rgba(139, 30, 30, 0.04) 1px, transparent 1px),
+        radial-gradient(rgba(197, 155, 39, 0.05) 1px, transparent 1px);
+      background-size: 32px 32px;
+      background-position: 0 0, 16px 16px;
+    }
+
+    h1, h2, h3, h4, .font-heading {
+      font-family: var(--font-heading);
+      color: var(--brown);
+      line-height: 1.25;
+    }
+
+    button {
+      font-family: var(--font-heading);
+      cursor: pointer;
+      border: none;
+      transition: transform 0.16s ease, box-shadow 0.16s ease, background-color 0.2s ease, border-color 0.2s ease;
+    }
+
+    button:active {
+      transform: scale(0.98);
+    }
+
+    /* ================= STICKY TOP NAVBAR ================= */
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+      background: linear-gradient(135deg, var(--maroon-dark) 0%, var(--maroon) 100%);
+      color: var(--white);
+      border-bottom: 4px solid var(--gold);
+      box-shadow: 0 6px 20px rgba(62, 39, 35, 0.25);
+      padding: 10px 20px;
+    }
+
+    .topbar-inner {
+      max-width: 1480px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      flex-wrap: wrap;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      min-width: 240px;
+    }
+
+    .brand-logo {
+      width: 54px;
+      height: 54px;
+      flex-shrink: 0;
+      filter: drop-shadow(0 2px 6px rgba(0, 0, 0, 0.25));
+    }
+
+    .brand-text h1 {
+      color: var(--white);
+      font-size: 1.05rem;
+      font-weight: 700;
+      letter-spacing: 0.2px;
+    }
+
+    .brand-text p {
+      color: var(--gold-light);
+      font-size: 0.72rem;
+      font-weight: 600;
+      opacity: 0.95;
+    }
+
+    .nav-tabs {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+      flex: 1;
+      justify-content: center;
+    }
+
+    .nav-btn {
+      min-height: 56px;
+      padding: 10px 18px;
+      border-radius: 12px;
+      background: rgba(255, 255, 255, 0.12);
+      color: var(--white);
+      font-size: 0.85rem;
+      font-weight: 600;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      border: 2px solid transparent;
+    }
+
+    .nav-btn:hover {
+      background: rgba(255, 255, 255, 0.22);
+    }
+
+    .nav-btn.active {
+      background: var(--gold);
+      color: var(--brown);
+      font-weight: 700;
+      box-shadow: 0 4px 14px rgba(0, 0, 0, 0.22);
+      border-color: var(--white);
+    }
+
+    .nav-btn svg {
+      width: 22px;
+      height: 22px;
+      flex-shrink: 0;
+    }
+
+    .smart-tools {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .tool-btn {
+      min-height: 56px;
+      min-width: 56px;
+      padding: 8px 14px;
+      border-radius: 12px;
+      background: rgba(255, 255, 255, 0.14);
+      color: var(--white);
+      font-size: 0.82rem;
+      font-weight: 700;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      border: 1px solid rgba(255, 255, 255, 0.25);
+    }
+
+    .tool-btn:hover {
+      background: rgba(255, 255, 255, 0.25);
+    }
+
+    .tool-btn.active-tool {
+      background: var(--gold-light);
+      color: var(--brown);
+      border-color: var(--gold);
+    }
+
+    /* ================= MAIN CONTAINER & PAGES ================= */
+    .app-main {
+      flex: 1;
+      max-width: 1440px;
+      width: 100%;
+      margin: 0 auto;
+      padding: 26px 24px 50px;
+    }
+
+    .page-section {
+      display: none;
+      animation: fadeSlideIn 0.28s ease;
+    }
+
+    .page-section.active {
+      display: block;
+    }
+
+    @keyframes fadeSlideIn {
+      from {
+        opacity: 0;
+        transform: translateY(10px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    /* ================= COMMON CARDS & BUTTONS ================= */
+    .card {
+      background: var(--white);
+      border-radius: var(--radius-lg);
+      padding: 26px;
+      box-shadow: var(--shadow-sm);
+      border: 2px solid var(--cream-dark);
+    }
+
+    .section-header {
+      margin-bottom: 24px;
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 16px;
+      border-bottom: 3px solid var(--gold);
+      padding-bottom: 14px;
+    }
+
+    .section-header h2 {
+      font-size: 1.75rem;
+      color: var(--maroon);
+      font-weight: 800;
+    }
+
+    .section-header p {
+      color: var(--brown-soft);
+      font-size: 0.95rem;
+      margin-top: 4px;
+    }
+
+    .btn-primary {
+      min-height: 58px;
+      padding: 14px 28px;
+      border-radius: 14px;
+      background: linear-gradient(135deg, var(--maroon) 0%, var(--maroon-dark) 100%);
+      color: var(--white);
+      font-size: 1rem;
+      font-weight: 700;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      box-shadow: 0 6px 18px rgba(139, 30, 30, 0.28);
+      border: 2px solid var(--gold);
+    }
+
+    .btn-primary:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 10px 24px rgba(139, 30, 30, 0.35);
+    }
+
+    .btn-gold {
+      min-height: 56px;
+      padding: 12px 24px;
+      border-radius: 14px;
+      background: linear-gradient(135deg, var(--gold) 0%, #D9AE34 100%);
+      color: var(--brown);
+      font-size: 0.95rem;
+      font-weight: 700;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      box-shadow: 0 4px 12px rgba(197, 155, 39, 0.3);
+    }
+
+    .btn-outline {
+      min-height: 56px;
+      padding: 12px 22px;
+      border-radius: 14px;
+      background: var(--white);
+      color: var(--maroon);
+      border: 2px solid var(--maroon);
+      font-size: 0.92rem;
+      font-weight: 700;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+    }
+
+    .btn-outline:hover {
+      background: var(--maroon-soft);
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 14px;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      font-family: var(--font-heading);
+    }
+
+    .badge-maroon {
+      background: var(--maroon);
+      color: var(--white);
+    }
+
+    .badge-gold {
+      background: var(--gold-light);
+      color: var(--brown);
+      border: 1px solid var(--gold);
+    }
+
+    /* Highlight Mode (Stabilo Smartboard) */
+    body.stabilo-mode .highlightable {
+      cursor: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='28' height='28' viewBox='0 0 24 24'><path fill='%23C59B27' stroke='%233E2723' stroke-width='1.5' d='M18.5 2.5l3 3L8 19l-4 1 1-4L18.5 2.5z'/></svg>") 2 22, pointer;
+      outline: 2px dashed rgba(197, 155, 39, 0.6);
+      outline-offset: 3px;
+    }
+
+    .highlightable.highlighted {
+      background: linear-gradient(120deg, #FFF3B0 0%, #FFE066 100%) !important;
+      border-color: var(--gold-dark) !important;
+      box-shadow: 0 0 0 3px rgba(197, 155, 39, 0.35);
+      transition: background 0.25s ease;
+    }
+
+    /* ================= PAGE 1: BERANDA ================= */
+    .hero-banner {
+      position: relative;
+      overflow: hidden;
+      background: linear-gradient(135deg, var(--maroon-dark) 0%, var(--maroon) 58%, #A52A2A 100%);
+      color: var(--white);
+      border-radius: 24px;
+      padding: 42px 38px;
+      box-shadow: var(--shadow-lg);
+      border: 3px solid var(--gold);
+      margin-bottom: 28px;
+      display: grid;
+      grid-template-columns: 1.4fr 0.9fr;
+      gap: 28px;
+      align-items: center;
+    }
+
+    .hero-pattern {
+      position: absolute;
+      inset: 0;
+      opacity: 0.08;
+      pointer-events: none;
+    }
+
+    .hero-content {
+      position: relative;
+      z-index: 2;
+    }
+
+    .hero-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 16px;
+    }
+
+    .hero-pill {
+      background: rgba(255, 255, 255, 0.16);
+      border: 1px solid rgba(255, 255, 255, 0.35);
+      color: var(--gold-light);
+      padding: 7px 16px;
+      border-radius: 999px;
+      font-size: 0.82rem;
+      font-weight: 700;
+      font-family: var(--font-heading);
+    }
+
+    .hero-title {
+      color: var(--white);
+      font-size: 2.35rem;
+      font-weight: 800;
+      margin-bottom: 12px;
+      text-shadow: 0 3px 10px rgba(0, 0, 0, 0.28);
+    }
+
+    .hero-subtitle {
+      font-size: 1.1rem;
+      color: var(--cream);
+      margin-bottom: 20px;
+      max-width: 720px;
+    }
+
+    .hero-meta-box {
+      background: rgba(0, 0, 0, 0.22);
+      border-left: 5px solid var(--gold);
+      padding: 14px 18px;
+      border-radius: 12px;
+      margin-bottom: 24px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 18px;
+      font-size: 0.9rem;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 14px;
+    }
+
+    .hero-illustration {
+      position: relative;
+      z-index: 2;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      background: rgba(250, 246, 240, 0.96);
+      color: var(--brown);
+      border-radius: 20px;
+      padding: 24px;
+      border: 3px solid var(--gold);
+      text-align: center;
+      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.25);
+    }
+
+    .home-grid {
+      display: grid;
+      grid-template-columns: 1.25fr 0.95fr;
+      gap: 24px;
+    }
+
+    .tp-list {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      margin-top: 16px;
+    }
+
+    .tp-item {
+      border: 2px solid var(--cream-dark);
+      border-radius: 16px;
+      background: var(--cream);
+      overflow: hidden;
+      transition: border-color 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .tp-item.open {
+      border-color: var(--maroon);
+      background: var(--white);
+      box-shadow: var(--shadow-sm);
+    }
+
+    .tp-trigger {
+      width: 100%;
+      min-height: 62px;
+      padding: 14px 18px;
+      background: transparent;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      text-align: left;
+      font-size: 0.98rem;
+      font-weight: 700;
+      color: var(--brown);
+    }
+
+    .tp-num {
+      width: 38px;
+      height: 38px;
+      border-radius: 10px;
+      background: var(--maroon);
+      color: var(--white);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      font-weight: 800;
+    }
+
+    .tp-chevron {
+      font-size: 1.1rem;
+      color: var(--maroon);
+      transition: transform 0.2s ease;
+      flex-shrink: 0;
+    }
+
+    .tp-item.open .tp-chevron {
+      transform: rotate(180deg);
+    }
+
+    .tp-body {
+      display: none;
+      padding: 0 18px 16px 70px;
+      font-size: 0.9rem;
+      color: var(--brown-soft);
+      border-top: 1px dashed var(--cream-dark);
+      padding-top: 12px;
+    }
+
+    .tp-item.open .tp-body {
+      display: block;
+    }
+
+    .guide-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 12px;
+      margin-top: 16px;
+    }
+
+    .guide-step {
+      display: flex;
+      align-items: flex-start;
+      gap: 14px;
+      padding: 14px 16px;
+      background: var(--cream);
+      border-radius: 14px;
+      border-left: 5px solid var(--gold);
+    }
+
+    .guide-icon {
+      width: 44px;
+      height: 44px;
+      border-radius: 12px;
+      background: var(--maroon-soft);
+      color: var(--maroon);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    /* ================= PAGE 2: MATERI SEJARAH ================= */
+    .materi-toolbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 14px;
+      margin-bottom: 22px;
+      background: var(--white);
+      padding: 16px;
+      border-radius: 18px;
+      border: 2px solid var(--cream-dark);
+      box-shadow: var(--shadow-sm);
+    }
+
+    .subtabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .subtab-btn {
+      min-height: 56px;
+      padding: 12px 20px;
+      border-radius: 12px;
+      background: var(--cream);
+      color: var(--brown);
+      font-size: 0.9rem;
+      font-weight: 700;
+      border: 2px solid var(--cream-dark);
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .subtab-btn.active {
+      background: var(--maroon);
+      color: var(--white);
+      border-color: var(--gold);
+      box-shadow: var(--shadow-sm);
+    }
+
+    .subtab-panel {
+      display: none;
+    }
+
+    .subtab-panel.active {
+      display: block;
+      animation: fadeSlideIn 0.24s ease;
+    }
+
+    .factor-filter {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 20px;
+    }
+
+    .filter-pill {
+      min-height: 50px;
+      padding: 10px 18px;
+      border-radius: 999px;
+      background: var(--white);
+      border: 2px solid var(--cream-dark);
+      font-weight: 700;
+      font-size: 0.85rem;
+      color: var(--brown);
+    }
+
+    .filter-pill.active {
+      background: var(--gold);
+      border-color: var(--brown);
+      color: var(--brown);
+    }
+
+    .two-col-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 22px;
+    }
+
+    .factor-column {
+      background: var(--white);
+      border-radius: 20px;
+      padding: 24px;
+      border: 2px solid var(--cream-dark);
+      box-shadow: var(--shadow-sm);
+    }
+
+    .factor-col-title {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 18px;
+      padding-bottom: 12px;
+      border-bottom: 3px solid var(--gold);
+    }
+
+    .point-card {
+      background: var(--cream);
+      border-radius: 14px;
+      padding: 16px 18px;
+      margin-bottom: 14px;
+      border-left: 5px solid var(--maroon);
+    }
+
+    .point-card:last-child {
+      margin-bottom: 0;
+    }
+
+    .point-card h4 {
+      font-size: 1rem;
+      color: var(--maroon);
+      margin-bottom: 6px;
+    }
+
+    /* Interactive Timeline 1908-1928 */
+    .timeline-strip {
+      display: flex;
+      gap: 12px;
+      overflow-x: auto;
+      padding: 14px 6px 18px;
+      margin-bottom: 22px;
+      scrollbar-width: thin;
+    }
+
+    .timeline-node {
+      min-width: 175px;
+      min-height: 82px;
+      padding: 12px 16px;
+      border-radius: 16px;
+      background: var(--white);
+      border: 2px solid var(--cream-dark);
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      justify-content: center;
+      text-align: left;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .timeline-node.active {
+      background: var(--maroon);
+      color: var(--white);
+      border-color: var(--gold);
+      transform: translateY(-3px);
+    }
+
+    .timeline-node .year {
+      font-size: 1.05rem;
+      font-weight: 800;
+      color: var(--gold-dark);
+    }
+
+    .timeline-node.active .year {
+      color: var(--gold-light);
+    }
+
+    .timeline-node .label {
+      font-size: 0.85rem;
+      font-weight: 700;
+    }
+
+    .org-layout {
+      display: grid;
+      grid-template-columns: 1.15fr 1fr;
+      gap: 22px;
+      align-items: start;
+    }
+
+    .org-cards-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 14px;
+    }
+
+    .org-card {
+      background: var(--white);
+      border: 2px solid var(--cream-dark);
+      border-radius: 16px;
+      padding: 18px;
+      text-align: left;
+      min-height: 132px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .org-card:hover {
+      border-color: var(--gold);
+      transform: translateY(-2px);
+    }
+
+    .org-card.active {
+      border-color: var(--maroon);
+      background: var(--maroon-soft);
+      box-shadow: 0 0 0 3px rgba(139, 30, 30, 0.16);
+    }
+
+    .org-detail-panel {
+      background: var(--white);
+      border-radius: 20px;
+      padding: 26px;
+      border: 3px solid var(--gold);
+      box-shadow: var(--shadow-md);
+      position: sticky;
+      top: 94px;
+    }
+
+    .detail-row {
+      padding: 12px 14px;
+      background: var(--cream);
+      border-radius: 12px;
+      margin-bottom: 10px;
+    }
+
+    .detail-label {
+      font-size: 0.78rem;
+      text-transform: uppercase;
+      letter-spacing: 0.6px;
+      font-weight: 700;
+      color: var(--maroon);
+      margin-bottom: 2px;
+    }
+
+    /* Tokoh Gallery */
+    .tokoh-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(230px, 1fr));
+      gap: 16px;
+      margin-bottom: 24px;
+    }
+
+    .tokoh-card {
+      background: var(--white);
+      border: 2px solid var(--cream-dark);
+      border-radius: 18px;
+      padding: 18px 16px;
+      text-align: center;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 10px;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .tokoh-card:hover {
+      border-color: var(--gold);
+      transform: translateY(-3px);
+    }
+
+    .tokoh-card.active {
+      border-color: var(--maroon);
+      background: var(--gold-light);
+      box-shadow: var(--shadow-md);
+    }
+
+    .tokoh-avatar {
+      width: 104px;
+      height: 104px;
+      border-radius: 50%;
+      border: 3px solid var(--gold);
+      background: var(--cream);
+      padding: 4px;
+    }
+
+    .tokoh-spotlight {
+      background: var(--white);
+      border-radius: 20px;
+      padding: 26px;
+      border: 3px solid var(--maroon);
+      box-shadow: var(--shadow-md);
+      display: grid;
+      grid-template-columns: 200px 1fr;
+      gap: 24px;
+      align-items: center;
+    }
+
+    .quote-box {
+      margin-top: 14px;
+      padding: 14px 18px;
+      background: var(--gold-light);
+      border-left: 5px solid var(--gold-dark);
+      border-radius: 10px;
+      font-style: italic;
+      font-weight: 600;
+      color: var(--brown);
+    }
+
+    /* Strategi Table & Cards */
+    .compare-table-wrap {
+      overflow-x: auto;
+      background: var(--white);
+      border-radius: 18px;
+      border: 2px solid var(--cream-dark);
+      box-shadow: var(--shadow-sm);
+      margin-bottom: 24px;
+    }
+
+    table.history-table {
+      width: 100%;
+      border-collapse: collapse;
+      min-width: 680px;
+    }
+
+    table.history-table th {
+      background: var(--maroon);
+      color: var(--white);
+      padding: 16px;
+      text-align: left;
+      font-family: var(--font-heading);
+      font-size: 0.92rem;
+    }
+
+    table.history-table td {
+      padding: 15px 16px;
+      border-bottom: 1px solid var(--cream-dark);
+      vertical-align: top;
+      font-size: 0.92rem;
+    }
+
+    table.history-table tr:nth-child(even) td {
+      background: var(--cream);
+    }
+
+    /* ================= PAGE 3: VIDEO & FALLBACK INFOGRAFIS ================= */
+    .video-mode-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 14px;
+      background: var(--white);
+      padding: 16px 20px;
+      border-radius: 18px;
+      border: 2px solid var(--cream-dark);
+      margin-bottom: 22px;
+    }
+
+    .status-dot {
+      width: 12px;
+      height: 12px;
+      border-radius: 50%;
+      display: inline-block;
+    }
+
+    .status-online {
+      background: var(--success);
+      box-shadow: 0 0 0 4px var(--success-bg);
+    }
+
+    .status-offline {
+      background: var(--danger);
+      box-shadow: 0 0 0 4px var(--danger-bg);
+    }
+
+    .video-layout {
+      display: grid;
+      grid-template-columns: 1.55fr 0.95fr;
+      gap: 24px;
+      align-items: start;
+    }
+
+    .video-stage {
+      background: var(--white);
+      border-radius: 20px;
+      padding: 20px;
+      border: 2px solid var(--cream-dark);
+      box-shadow: var(--shadow-md);
+    }
+
+    .video-embed-wrap {
+      position: relative;
+      width: 100%;
+      padding-top: 56.25%;
+      border-radius: 14px;
+      overflow: hidden;
+      background: #1E1311;
+      border: 2px solid var(--gold);
+    }
+
+    .video-embed-wrap iframe,
+    .video-placeholder-overlay {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      border: 0;
+    }
+
+    .video-placeholder-overlay {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 28px;
+      background: linear-gradient(145deg, #2D1916 0%, #4E1B1B 100%);
+      color: var(--white);
+      gap: 14px;
+    }
+
+    .video-url-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 14px;
+      padding: 14px;
+      background: var(--cream);
+      border-radius: 14px;
+      border: 1px solid var(--cream-dark);
+    }
+
+    .smart-input {
+      flex: 1;
+      min-width: 220px;
+      min-height: 54px;
+      padding: 12px 16px;
+      border-radius: 12px;
+      border: 2px solid var(--cream-dark);
+      font-family: var(--font-body);
+      font-size: 0.92rem;
+      color: var(--brown);
+      background: var(--white);
+    }
+
+    .smart-input:focus {
+      outline: none;
+      border-color: var(--maroon);
+      box-shadow: 0 0 0 3px rgba(139, 30, 30, 0.15);
+    }
+
+    .playlist-list {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .playlist-item {
+      width: 100%;
+      padding: 16px;
+      border-radius: 16px;
+      background: var(--white);
+      border: 2px solid var(--cream-dark);
+      text-align: left;
+      display: flex;
+      gap: 14px;
+      align-items: flex-start;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .playlist-item.active {
+      border-color: var(--maroon);
+      background: var(--maroon-soft);
+      box-shadow: 0 0 0 3px rgba(139, 30, 30, 0.14);
+    }
+
+    .playlist-num {
+      width: 42px;
+      height: 42px;
+      border-radius: 12px;
+      background: var(--maroon);
+      color: var(--white);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 800;
+      flex-shrink: 0;
+    }
+
+    .observation-box {
+      margin-top: 18px;
+      padding: 18px 20px;
+      background: var(--gold-light);
+      border-radius: 16px;
+      border-left: 6px solid var(--gold-dark);
+    }
+
+    .observation-box ul {
+      margin-left: 22px;
+      margin-top: 8px;
+    }
+
+    .observation-box li {
+      margin-bottom: 6px;
+    }
+
+    /* Offline Infographic */
+    .infographic-board {
+      background: var(--white);
+      border-radius: 22px;
+      padding: 28px;
+      border: 3px solid var(--gold);
+      box-shadow: var(--shadow-md);
+    }
+
+    .flow-timeline {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 18px;
+      margin-top: 22px;
+    }
+
+    .flow-step {
+      background: var(--cream);
+      border-radius: 18px;
+      padding: 20px;
+      border: 2px solid var(--cream-dark);
+      position: relative;
+      border-top: 6px solid var(--maroon);
+    }
+
+    .flow-year {
+      display: inline-block;
+      background: var(--maroon);
+      color: var(--gold-light);
+      font-family: var(--font-heading);
+      font-weight: 800;
+      padding: 4px 12px;
+      border-radius: 999px;
+      font-size: 0.82rem;
+      margin-bottom: 8px;
+    }
+
+    /* ================= PAGE 4: KUIS INTERAKTIF ================= */
+    .quiz-setup-card {
+      background: var(--white);
+      border-radius: 20px;
+      padding: 26px;
+      border: 2px solid var(--cream-dark);
+      margin-bottom: 22px;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .quick-chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 12px;
+    }
+
+    .chip-btn {
+      min-height: 48px;
+      padding: 8px 16px;
+      border-radius: 999px;
+      background: var(--cream);
+      border: 2px solid var(--cream-dark);
+      color: var(--brown);
+      font-weight: 700;
+      font-size: 0.85rem;
+    }
+
+    .chip-btn.selected {
+      background: var(--maroon);
+      color: var(--white);
+      border-color: var(--gold);
+    }
+
+    .quiz-progress-wrap {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-bottom: 18px;
+    }
+
+    .quiz-dots {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .q-dot {
+      width: 42px;
+      height: 42px;
+      border-radius: 10px;
+      background: var(--cream-dark);
+      color: var(--brown);
+      font-weight: 700;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.85rem;
+    }
+
+    .q-dot.current {
+      background: var(--gold);
+      border: 2px solid var(--brown);
+    }
+
+    .q-dot.correct {
+      background: var(--success);
+      color: var(--white);
+    }
+
+    .q-dot.wrong {
+      background: var(--danger);
+      color: var(--white);
+    }
+
+    .quiz-card {
+      background: var(--white);
+      border-radius: 22px;
+      padding: 30px;
+      border: 3px solid var(--cream-dark);
+      box-shadow: var(--shadow-md);
+    }
+
+    .question-text {
+      font-size: 1.18rem;
+      font-weight: 700;
+      color: var(--brown);
+      margin: 14px 0 22px;
+      line-height: 1.5;
+    }
+
+    .options-list {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .option-btn {
+      width: 100%;
+      min-height: 64px;
+      padding: 14px 18px;
+      border-radius: 14px;
+      background: var(--cream);
+      border: 2px solid var(--cream-dark);
+      color: var(--brown);
+      font-family: var(--font-body);
+      font-size: 0.96rem;
+      font-weight: 600;
+      text-align: left;
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .option-btn:hover:not(:disabled) {
+      border-color: var(--maroon);
+      background: var(--maroon-soft);
+    }
+
+    .option-btn:disabled {
+      cursor: default;
+    }
+
+    .opt-letter {
+      width: 40px;
+      height: 40px;
+      border-radius: 10px;
+      background: var(--maroon);
+      color: var(--white);
+      font-family: var(--font-heading);
+      font-weight: 800;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .option-btn.opt-correct {
+      background: var(--success-bg);
+      border-color: var(--success);
+      color: #0F4B28;
+    }
+
+    .option-btn.opt-correct .opt-letter {
+      background: var(--success);
+    }
+
+    .option-btn.opt-wrong {
+      background: var(--danger-bg);
+      border-color: var(--danger);
+      color: #7D1212;
+    }
+
+    .option-btn.opt-wrong .opt-letter {
+      background: var(--danger);
+    }
+
+    .feedback-panel {
+      margin-top: 20px;
+      padding: 18px 22px;
+      border-radius: 16px;
+      border-left: 6px solid var(--gold);
+      background: var(--cream);
+      display: none;
+    }
+
+    .feedback-panel.show {
+      display: block;
+      animation: fadeSlideIn 0.22s ease;
+    }
+
+    .feedback-panel.is-correct {
+      background: var(--success-bg);
+      border-left-color: var(--success);
+    }
+
+    .feedback-panel.is-wrong {
+      background: var(--danger-bg);
+      border-left-color: var(--danger);
+    }
+
+    .quiz-result-box {
+      text-align: center;
+      padding: 34px 24px;
+      background: var(--white);
+      border-radius: 24px;
+      border: 3px solid var(--gold);
+      box-shadow: var(--shadow-lg);
+    }
+
+    .score-circle {
+      width: 160px;
+      height: 160px;
+      border-radius: 50%;
+      margin: 16px auto;
+      background: linear-gradient(135deg, var(--maroon) 0%, var(--maroon-dark) 100%);
+      color: var(--white);
+      border: 6px solid var(--gold);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      box-shadow: var(--shadow-md);
+    }
+
+    .score-circle .big-score {
+      font-family: var(--font-heading);
+      font-size: 2.6rem;
+      font-weight: 800;
+      line-height: 1;
+    }
+
+    /* ================= PAGE 5: EVALUASI & REFLEKSI ================= */
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 16px;
+      margin-bottom: 22px;
+    }
+
+    .kpi-card {
+      background: var(--white);
+      border-radius: 18px;
+      padding: 20px;
+      border: 2px solid var(--cream-dark);
+      border-bottom: 5px solid var(--gold);
+      text-align: center;
+    }
+
+    .kpi-val {
+      font-family: var(--font-heading);
+      font-size: 2rem;
+      font-weight: 800;
+      color: var(--maroon);
+    }
+
+    .eval-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 26px;
+    }
+
+    .reflection-wall {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(290px, 1fr));
+      gap: 16px;
+      margin-top: 20px;
+      padding: 20px;
+      background: var(--cream-dark);
+      border-radius: 20px;
+      border: 2px dashed var(--brown-soft);
+    }
+
+    .sticky-reflection {
+      background: #FFFDF7;
+      border-radius: 16px;
+      padding: 18px;
+      border-top: 6px solid var(--gold);
+      box-shadow: var(--shadow-sm);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .sticky-reflection:nth-child(even) {
+      border-top-color: var(--maroon);
+    }
+
+    /* ================= DRAWER CATATAN SMARTBOARD & MODAL ================= */
+    .notes-drawer {
+      position: fixed;
+      right: 20px;
+      bottom: 20px;
+      width: 390px;
+      max-width: calc(100vw - 32px);
+      background: var(--white);
+      border: 3px solid var(--gold);
+      border-radius: 20px;
+      box-shadow: var(--shadow-lg);
+      z-index: 1200;
+      display: none;
+      flex-direction: column;
+      overflow: hidden;
+    }
+
+    .notes-drawer.open {
+      display: flex;
+      animation: fadeSlideIn 0.2s ease;
+    }
+
+    .notes-header {
+      background: var(--maroon);
+      color: var(--white);
+      padding: 14px 18px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-weight: 700;
+    }
+
+    .notes-textarea {
+      width: 100%;
+      min-height: 190px;
+      padding: 14px;
+      border: none;
+      resize: vertical;
+      font-family: var(--font-body);
+      font-size: 0.92rem;
+      background: #FFFDF6;
+      color: var(--brown);
+    }
+
+    .notes-textarea:focus {
+      outline: none;
+    }
+
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(34, 18, 15, 0.65);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      z-index: 1500;
+      padding: 20px;
+    }
+
+    .modal-backdrop.open {
+      display: flex;
+    }
+
+    .modal-box {
+      background: var(--white);
+      border-radius: 22px;
+      padding: 28px;
+      max-width: 520px;
+      width: 100%;
+      border: 3px solid var(--gold);
+      box-shadow: var(--shadow-lg);
+      text-align: center;
+    }
+
+    /* ================= FOOTER ================= */
+    .app-footer {
+      background: var(--brown);
+      color: var(--cream);
+      text-align: center;
+      padding: 18px 20px;
+      font-size: 0.85rem;
+      border-top: 4px solid var(--gold);
+    }
+
+    /* ================= PRINT STYLES ================= */
+    @media print {
+      .topbar, .smart-tools, .nav-tabs, .notes-drawer, .no-print, .video-mode-bar {
+        display: none !important;
+      }
+      body {
+        background: #FFFFFF !important;
+        color: #000000 !important;
+      }
+      .page-section {
+        display: none !important;
+      }
+      #page-evaluasi {
+        display: block !important;
+      }
+      .card {
+        box-shadow: none !important;
+        border: 1px solid #999 !important;
+      }
+      .print-header {
+        display: block !important;
+        text-align: center;
+        border-bottom: 2px solid #000;
+        padding-bottom: 10px;
+        margin-bottom: 20px;
+      }
+    }
+
+    .print-header {
+      display: none;
+    }
+
+    /* ================= RESPONSIVE ================= */
+    @media (max-width: 1080px) {
+      .hero-banner,
+      .home-grid,
+      .org-layout,
+      .video-layout {
+        grid-template-columns: 1fr;
+      }
+      .flow-timeline {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    @media (max-width: 760px) {
+      html {
+        font-size: calc(18px * var(--font-scale));
+      }
+      .two-col-grid,
+      .org-cards-grid,
+      .kpi-grid,
+      .flow-timeline,
+      .tokoh-spotlight {
+        grid-template-columns: 1fr;
+      }
+      .hero-title {
+        font-size: 1.8rem;
+      }
+      .brand-text p {
+        display: none;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ================= STICKY TOP NAVBAR ================= -->
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand">
+        <!-- SVG Logo Identitas SMA Negeri 2 Pangkep -->
+        <svg class="brand-logo" viewBox="0 0 80 80" aria-label="Logo SMA Negeri 2 Pangkep">
+          <defs>
+            <linearGradient id="shieldGrad" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0%" stop-color="#FAF6F0" />
+              <stop offset="100%" stop-color="#EFE4D2" />
+            </linearGradient>
+          </defs>
+          <path d="M40 5 L70 16 V40 C70 58 56 70 40 76 C24 70 10 58 10 40 V16 Z" fill="url(#shieldGrad)" stroke="#C59B27" stroke-width="4" />
+          <path d="M40 12 L63 20 V39 C63 53 52 63 40 68 C28 63 17 53 17 39 V20 Z" fill="#8B1E1E" />
+          <!-- Obor & Buku -->
+          <path d="M40 20 C44 25 44 30 40 34 C36 30 36 25 40 20 Z" fill="#FBF3D5" />
+          <rect x="38" y="34" width="4" height="10" rx="1.5" fill="#C59B27" />
+          <path d="M24 44 Q32 41 40 46 Q48 41 56 44 V56 Q48 53 40 58 Q32 53 24 56 Z" fill="#FAF6F0" stroke="#C59B27" stroke-width="1.5" />
+          <line x1="40" y1="46" x2="40" y2="58" stroke="#8B1E1E" stroke-width="2" />
+        </svg>
+        <div class="brand-text">
+          <h1>Sejarah Interaktif</h1>
+          <p>SMA Negeri 2 Pangkep • Kelas XI (Fase F) • Muhammad Tahir, S.Pd</p>
+        </div>
+      </div>
+
+      <nav class="nav-tabs" aria-label="Navigasi Utama">
+        <button class="nav-btn active" data-page="beranda" onclick="navigateTo('beranda')">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M3 10.5L12 3l9 7.5V21a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg>
+          <span>Beranda</span>
+        </button>
+        <button class="nav-btn" data-page="materi" onclick="navigateTo('materi')">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>
+          <span>Materi Sejarah</span>
+        </button>
+        <button class="nav-btn" data-page="video" onclick="navigateTo('video')">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><rect x="2" y="4" width="20" height="16" rx="3"/><polygon points="10 8.5 16 12 10 15.5 10 8.5" fill="currentColor"/></svg>
+          <span>Video &amp; Alur</span>
+        </button>
+        <button class="nav-btn" data-page="kuis" onclick="navigateTo('kuis')">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="12" cy="12" r="9"/><path d="M9.5 9a2.5 2.5 0 0 1 5 0c0 1.5-2.5 2-2.5 3.5"/><circle cx="12" cy="17" r="0.8" fill="currentColor"/></svg>
+          <span>Kuis HOTS</span>
+        </button>
+        <button class="nav-btn" data-page="evaluasi" onclick="navigateTo('evaluasi')">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>
+          <span>Evaluasi &amp; Refleksi</span>
+        </button>
+      </nav>
+
+      <div class="smart-tools">
+        <button class="tool-btn" onclick="changeFontScale(-0.08)" title="Perkecil Teks">A-</button>
+        <button class="tool-btn" onclick="changeFontScale(0.08)" title="Perbesar Teks">A+</button>
+        <button class="tool-btn" id="btnNotesToggle" onclick="toggleNotesDrawer()" title="Catatan Smartboard Guru">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg>
+        </button>
+        <button class="tool-btn" id="btnFullscreen" onclick="toggleFullscreen()" title="Mode Layar Penuh">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M8 3H5a2 2 0 0 0-2 2v3m18 0V5a2 2 0 0 0-2-2h-3m0 18h3a2 2 0 0 0 2-2v-3M3 16v3a2 2 0 0 0 2 2h3"/></svg>
+          <span id="fsLabel">Layar Penuh</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main class="app-main">
+    <!-- ==================== 1. HALAMAN BERANDA ==================== -->
+    <section id="page-beranda" class="page-section active">
+      <div class="hero-banner">
+        <svg class="hero-pattern" viewBox="0 0 600 300" preserveAspectRatio="none">
+          <pattern id="nusantaraGrid" width="60" height="60" patternUnits="userSpaceOnUse">
+            <circle cx="30" cy="30" r="18" fill="none" stroke="#FBF3D5" stroke-width="1.5" />
+            <path d="M30 6 L36 24 L54 30 L36 36 L30 54 L24 36 L6 30 L24 24 Z" fill="none" stroke="#C59B27" stroke-width="1" />
+          </pattern>
+          <rect width="600" height="300" fill="url(#nusantaraGrid)" />
+        </svg>
+
+        <div class="hero-content">
+          <div class="hero-pills">
+            <span class="hero-pill">Sejarah Kelas XI • Fase F</span>
+            <span class="hero-pill">Media Smartboard Interaktif</span>
+          </div>
+          <h2 class="hero-title">Sejarah Interaktif: Menjelajahi Masa Lalu</h2>
+          <p class="hero-subtitle">
+            Materi Pergerakan Nasional Indonesia — Menelusuri lahirnya kesadaran kebangsaan, kiprah organisasi modern, pemikiran para tokoh, hingga strategi perjuangan menuju Indonesia Merdeka.
+          </p>
+          <div class="hero-meta-box">
+            <div><strong>Sekolah:</strong> SMA Negeri 2 Pangkep</div>
+            <div><strong>Guru Pengampu:</strong> Muhammad Tahir, S.Pd</div>
+            <div><strong>Rentang Kajian:</strong> 1908 – 1942</div>
+          </div>
+          <div class="hero-actions">
+            <button class="btn-gold" onclick="navigateTo('materi')">
+              <span>Mulai Belajar</span>
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6"><path d="M5 12h14"/><path d="M13 5l7 7-7 7"/></svg>
+            </button>
+            <button class="btn-outline" style="background: rgba(255,255,255,0.12); color: #FFF; border-color: rgba(255,255,255,0.5);" onclick="navigateTo('kuis')">
+              Coba Kuis Kelompok (10 Soal)
+            </button>
+          </div>
+        </div>
+
+        <div class="hero-illustration">
+          <svg width="145" height="145" viewBox="0 0 160 160" aria-hidden="true">
+            <circle cx="80" cy="80" r="72" fill="#FAF6F0" stroke="#C59B27" stroke-width="4" />
+            <!-- Monumen & Bendera Merah Putih -->
+            <rect x="44" y="114" width="72" height="14" rx="4" fill="#3E2723" />
+            <rect x="56" y="102" width="48" height="12" rx="3" fill="#8B1E1E" />
+            <path d="M72 102 L76 44 L84 44 L88 102 Z" fill="#FAF6F0" stroke="#3E2723" stroke-width="2.5" />
+            <path d="M80 28 C86 35 86 42 80 46 C74 42 74 35 80 28 Z" fill="#C59B27" />
+            <!-- Bendera -->
+            <line x1="42" y1="42" x2="42" y2="114" stroke="#3E2723" stroke-width="3.5" stroke-linecap="round" />
+            <rect x="44" y="44" width="32" height="11" fill="#B71C1C" />
+            <rect x="44" y="55" width="32" height="11" fill="#FFFFFF" stroke="#DDD" stroke-width="0.6" />
+          </svg>
+          <h3 style="color: var(--maroon); margin-top: 10px; font-size: 1.05rem;">1908 – 1928</h3>
+          <p style="font-size: 0.85rem; color: var(--brown-soft); margin-top: 4px;">
+            Dari Kebangkitan Nasional menuju Sumpah Pemuda: Bersatu dalam organisasi modern.
+          </p>
+        </div>
+      </div>
+
+      <div class="home-grid">
+        <!-- Kotak Interaktif Tujuan Pembelajaran -->
+        <div class="card">
+          <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px;">
+            <h3 style="font-size: 1.35rem; color: var(--maroon);">Tujuan Pembelajaran (TP)</h3>
+            <span class="badge badge-gold">Ketuk untuk membuka rincian</span>
+          </div>
+          <div class="tp-list" id="tpAccordion">
+            <div class="tp-item open">
+              <button class="tp-trigger" onclick="toggleTP(this)">
+                <span style="display:flex; align-items:center; gap:12px;">
+                  <span class="tp-num">1</span>
+                  <span>Menjelaskan latar belakang lahirnya pergerakan nasional.</span>
+                </span>
+                <span class="tp-chevron">▼</span>
+              </button>
+              <div class="tp-body">
+                Siswa menganalisis keterkaitan faktor internal (penderitaan penjajahan, kejayaan masa lalu, dan kaum terpelajar Politik Etis) serta faktor eksternal (kemenangan Jepang 1905, kebangkitan Asia-Afrika, dan paham baru).
+              </div>
+            </div>
+            <div class="tp-item">
+              <button class="tp-trigger" onclick="toggleTP(this)">
+                <span style="display:flex; align-items:center; gap:12px;">
+                  <span class="tp-num">2</span>
+                  <span>Mengidentifikasi organisasi dan tokoh pergerakan nasional.</span>
+                </span>
+                <span class="tp-chevron">▼</span>
+              </button>
+              <div class="tp-body">
+                Siswa mengenali tahun berdiri, pendiri, serta tujuan Budi Utomo, Sarekat Islam, Indische Partij, Perhimpunan Indonesia, PNI, serta organisasi keagamaan dan kepemudaan hingga Sumpah Pemuda 1928.
+              </div>
+            </div>
+            <div class="tp-item">
+              <button class="tp-trigger" onclick="toggleTP(this)">
+                <span style="display:flex; align-items:center; gap:12px;">
+                  <span class="tp-num">3</span>
+                  <span>Menganalisis strategi perjuangan bangsa Indonesia.</span>
+                </span>
+                <span class="tp-chevron">▼</span>
+              </button>
+              <div class="tp-body">
+                Siswa membandingkan pergeseran perjuangan fisik-kedaerahan sebelum 1908 dengan perjuangan modern pasca-1908, serta mengevaluasi taktik kooperatif dan non-kooperatif.
+              </div>
+            </div>
+            <div class="tp-item">
+              <button class="tp-trigger" onclick="toggleTP(this)">
+                <span style="display:flex; align-items:center; gap:12px;">
+                  <span class="tp-num">4</span>
+                  <span>Menyimpulkan nilai-nilai perjuangan dalam kehidupan sehari-hari.</span>
+                </span>
+                <span class="tp-chevron">▼</span>
+              </button>
+              <div class="tp-body">
+                Siswa merefleksikan nilai persatuan, musyawarah, literasi, dan kemandirian untuk diterapkan di lingkungan SMA Negeri 2 Pangkep maupun masyarakat.
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Panel Petunjuk Penggunaan Smartboard -->
+        <div class="card">
+          <h3 style="font-size: 1.35rem; color: var(--maroon);">Petunjuk Penggunaan di Smartboard</h3>
+          <div class="guide-grid">
+            <div class="guide-step">
+              <div class="guide-icon">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><rect x="3" y="4" width="18" height="14" rx="2"/><path d="M8 20h8"/></svg>
+              </div>
+              <div>
+                <strong>1. Layar Penuh &amp; Ukuran Teks</strong>
+                <p style="font-size:0.86rem; color:var(--brown-soft);">Gunakan tombol <em>Layar Penuh</em> dan <em>A-/A+</em> di bilah atas agar tulisan terbaca jelas hingga bangku belakang.</p>
+              </div>
+            </div>
+            <div class="guide-step">
+              <div class="guide-icon">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg>
+              </div>
+              <div>
+                <strong>2. Mode Stabilo &amp; Catatan Guru</strong>
+                <p style="font-size:0.86rem; color:var(--brown-soft);">Pada halaman Materi, aktifkan <em>Mode Stabilo</em> lalu sentuh poin penting untuk menyorotnya saat menjelaskan di kelas.</p>
+              </div>
+            </div>
+            <div class="guide-step">
+              <div class="guide-icon">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><polygon points="5 3 19 12 5 21 5 3"/></svg>
+              </div>
+              <div>
+                <strong>3. Video &amp; Mode Offline</strong>
+                <p style="font-size:0.86rem; color:var(--brown-soft);">Jika internet sekolah terganggu, beralihlah ke <em>Infografis Alur 1908–1928</em> di menu Video &amp; Alur.</p>
+              </div>
+            </div>
+            <div class="guide-step">
+              <div class="guide-icon">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+              </div>
+              <div>
+                <strong>4. Kuis Bergilir &amp; Papan Refleksi</strong>
+                <p style="font-size:0.86rem; color:var(--brown-soft);">Siswa maju bergantian menjawab Kuis HOTS, lalu menulis pesan nilai perjuangan di Papan Refleksi Digital.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 2. HALAMAN MATERI SEJARAH ==================== -->
+    <section id="page-materi" class="page-section">
+      <div class="section-header">
+        <div>
+          <h2>Materi Sejarah: Pergerakan Nasional Indonesia</h2>
+          <p>Sentuh tab submateri, linimasa, atau kartu tokoh untuk mengeksplorasi detail materi di layar Smartboard.</p>
+        </div>
+        <div style="display:flex; gap:10px; flex-wrap:wrap;">
+          <button class="btn-outline" id="btnStabilo" onclick="toggleStabiloMode()">
+            <span>Mode Stabilo: OFF</span>
+          </button>
+          <button class="btn-outline" onclick="clearAllHighlights()">
+            <span>Hapus Sorotan</span>
+          </button>
+        </div>
+      </div>
+
+      <div class="materi-toolbar">
+        <div class="subtabs">
+          <button class="subtab-btn active" data-subtab="latar" onclick="switchSubtab('latar')">1. Latar Belakang</button>
+          <button class="subtab-btn" data-subtab="organisasi" onclick="switchSubtab('organisasi')">2. Organisasi Pergerakan</button>
+          <button class="subtab-btn" data-subtab="tokoh" onclick="switchSubtab('tokoh')">3. Tokoh-Tokoh</button>
+          <button class="subtab-btn" data-subtab="strategi" onclick="switchSubtab('strategi')">4. Strategi Perjuangan</button>
+        </div>
+        <span class="badge badge-maroon" id="stabiloHint">Tip: Sentuh kartu/poin saat Mode Stabilo aktif</span>
+      </div>
+
+      <!-- SUBTAB 1: LATAR BELAKANG -->
+      <div id="subtab-latar" class="subtab-panel active">
+        <div class="factor-filter">
+          <button class="filter-pill active" onclick="filterFactors('all', this)">Tampilkan Semua Faktor</button>
+          <button class="filter-pill" onclick="filterFactors('internal', this)">Faktor Internal (Dalam Negeri)</button>
+          <button class="filter-pill" onclick="filterFactors('eksternal', this)">Faktor Eksternal (Luar Negeri)</button>
+        </div>
+
+        <div class="two-col-grid" id="factorsContainer">
+          <div class="factor-column" data-factor="internal">
+            <div class="factor-col-title">
+              <span class="badge badge-maroon">INTERNAL</span>
+              <h3>Faktor dari Dalam Negeri</h3>
+            </div>
+            <div class="point-card highlightable" onclick="toggleHighlight(this)">
+              <h4>1. Penderitaan Rakyat Akibat Penjajahan</h4>
+              <p>Eksploitasi ekonomi melalui Tanam Paksa (<em>Cultuurstelsel</em>), Politik Pintu Terbuka, pajak tinggi, dan diskriminasi hukum menumbuhkan kesadaran nasib yang sama sebagai bangsa terjajah.</p>
+            </div>
+            <div class="point-card highlightable" onclick="toggleHighlight(this)">
+              <h4>2. Kenangan Kejayaan Masa Lampau</h4>
+              <p>Memori sejarah akan kebesaran kerajaan maritim dan agraris Nusantara seperti <strong>Sriwijaya</strong> dan <strong>Majapahit</strong> membangkitkan harga diri serta keyakinan bahwa bangsa ini mampu berdaulat.</p>
+            </div>
+            <div class="point-card highlightable" onclick="toggleHighlight(this)">
+              <h4>3. Munculnya Golongan Terpelajar (Politik Etis)</h4>
+              <p>Pelaksanaan <em>Trias Van Deventer</em> (Edukasi, Irigasi, Emigrasi) melahirkan kaum intelektual pribumi lulusan STOVIA, OSVIA, dan sekolah Belanda yang mempelopori organisasi modern.</p>
+            </div>
+          </div>
+
+          <div class="factor-column" data-factor="eksternal">
+            <div class="factor-col-title">
+              <span class="badge badge-gold">EKSTERNAL</span>
+              <h3>Faktor dari Luar Negeri</h3>
+            </div>
+            <div class="point-card highlightable" onclick="toggleHighlight(this)">
+              <h4>1. Kemenangan Jepang atas Rusia (1905)</h4>
+              <p>Untuk pertama kalinya dalam sejarah modern, sebuah negara Asia mengalahkan kekuatan militer Eropa. Peristiwa ini meruntuhkan mitos superioritas bangsa Barat dan memicu optimisme bangsa Asia.</p>
+            </div>
+            <div class="point-card highlightable" onclick="toggleHighlight(this)">
+              <h4>2. Kebangkitan Nasionalisme Asia-Afrika</h4>
+              <p>Keberhasilan dan semangat gerakan nasional di India (Mahatma Gandhi), Tiongkok (Dr. Sun Yat-sen), Filipina (Jose Rizal), Turki Muda, dan Mesir menginspirasi pergerakan rakyat Hindia Belanda.</p>
+            </div>
+            <div class="point-card highlightable" onclick="toggleHighlight(this)">
+              <h4>3. Masuknya Paham-Paham Baru</h4>
+              <p>Arus informasi dan pelajar di luar negeri membawa masuk gagasan <strong>Nasionalisme, Demokrasi, Liberalisme, Sosialisme, dan Pan-Islamisme</strong> yang memperkuat landasan ideologis kemerdekaan.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- SUBTAB 2: ORGANISASI PERGERAKAN -->
+      <div id="subtab-organisasi" class="subtab-panel">
+        <h3 style="margin-bottom:8px; color:var(--maroon);">Linimasa Interaktif Pergerakan (1908 – 1928)</h3>
+        <div class="timeline-strip" id="orgTimeline"></div>
+
+        <div class="org-layout">
+          <div class="org-cards-grid" id="orgCardsGrid"></div>
+          <div class="org-detail-panel highlightable" id="orgDetailPanel" onclick="toggleHighlight(this)">
+            <!-- Diisi otomatis oleh JavaScript -->
+          </div>
+        </div>
+      </div>
+
+      <!-- SUBTAB 3: TOKOH-TOKOH PERGERAKAN -->
+      <div id="subtab-tokoh" class="subtab-panel">
+        <div class="tokoh-grid" id="tokohGrid"></div>
+        <div class="tokoh-spotlight highlightable" id="tokohSpotlight" onclick="toggleHighlight(this)">
+          <!-- Diisi otomatis oleh JavaScript -->
+        </div>
+      </div>
+
+      <!-- SUBTAB 4: STRATEGI PERJUANGAN -->
+      <div id="subtab-strategi" class="subtab-panel">
+        <div class="card highlightable" onclick="toggleHighlight(this)" style="margin-bottom:22px;">
+          <h3 style="color:var(--maroon); margin-bottom:12px;">A. Transformasi Strategi: Sebelum 1908 vs Sesudah 1908</h3>
+          <div class="compare-table-wrap">
+            <table class="history-table">
+              <thead>
+                <tr>
+                  <th>Aspek Perbandingan</th>
+                  <th>Perjuangan Sebelum 1908</th>
+                  <th>Perjuangan Sesudah 1908 (Pergerakan Nasional)</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><strong>Sifat &amp; Cakupan</strong></td>
+                  <td>Bersifat kedaerahan/lokal (Aceh, Jawa, Maluku, Sulawesi Selatan, dll).</td>
+                  <td>Bersifat nasional, lintas suku dan daerah, berorientasi Indonesia Merdeka.</td>
+                </tr>
+                <tr>
+                  <td><strong>Bentuk Perjuangan</strong></td>
+                  <td>Perlawanan fisik bersenjata (perang terbuka dan gerilya).</td>
+                  <td>Perjuangan modern melalui organisasi, pers/media cetak, pendidikan, dan diplomasi.</td>
+                </tr>
+                <tr>
+                  <td><strong>Kepemimpinan</strong></td>
+                  <td>Dipimpin raja, bangsawan, atau ulama yang karismatik.</td>
+                  <td>Dipimpin golongan terpelajar/cendekiawan dengan sistem kaderisasi.</td>
+                </tr>
+                <tr>
+                  <td><strong>Kesinambungan</strong></td>
+                  <td>Mudah padam apabila pemimpin utama gugur atau tertangkap.</td>
+                  <td>Terstruktur dan berkelanjutan meski tokoh pemimpin diasingkan kolonial.</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <div class="factor-filter">
+          <button class="filter-pill active" onclick="filterStrategy('all', this)">Bandingkan Kooperatif &amp; Non-Kooperatif</button>
+          <button class="filter-pill" onclick="filterStrategy('nonkooperatif', this)">Fokus: Non-Kooperatif</button>
+          <button class="filter-pill" onclick="filterStrategy('kooperatif', this)">Fokus: Kooperatif</button>
+        </div>
+
+        <div class="two-col-grid" id="strategyContainer">
+          <div class="factor-column highlightable" data-strategy="nonkooperatif" onclick="toggleHighlight(this)">
+            <div class="factor-col-title">
+              <span class="badge badge-maroon">RADIKAL / SWADAYA</span>
+              <h3>Strategi Non-Kooperatif</h3>
+            </div>
+            <div class="point-card">
+              <h4>Prinsip Utama</h4>
+              <p>Menolak bekerja sama dengan pemerintah kolonial Belanda dan menolak duduk di lembaga bentukan kolonial seperti <em>Volksraad</em> (Dewan Rakyat).</p>
+            </div>
+            <div class="point-card">
+              <h4>Metode Perjuangan</h4>
+              <p>Mengandalkan kekuatan sendiri (<em>zelfhelp</em>), rapat umum, pendidikan kebangsaan (seperti Taman Siswa), serta kritik tajam melalui pers perjuangan.</p>
+            </div>
+            <div class="point-card">
+              <h4>Organisasi Penganut</h4>
+              <p><strong>Indische Partij, Perhimpunan Indonesia (PI), PKI, dan Partai Nasional Indonesia (PNI).</strong></p>
+            </div>
+          </div>
+
+          <div class="factor-column highlightable" data-strategy="kooperatif" onclick="toggleHighlight(this)">
+            <div class="factor-col-title">
+              <span class="badge badge-gold">MODERAT / BERTAHAN</span>
+              <h3>Strategi Kooperatif</h3>
+            </div>
+            <div class="point-card">
+              <h4>Prinsip Utama</h4>
+              <p>Bersedia bekerja sama secara taktis dan mengirimkan wakil ke <em>Volksraad</em> untuk menyuarakan aspirasi rakyat dari dalam sistem pemerintahan.</p>
+            </div>
+            <div class="point-card">
+              <h4>Latar Belakang Pemilihan Taktik</h4>
+              <p>Muncul menguat pada dekade 1930-an ketika pemerintah kolonial menindak keras kaum radikal melalui penangkapan dan pembuangan tokoh seperti Soekarno dan Hatta.</p>
+            </div>
+            <div class="point-card">
+              <h4>Organisasi Penganut</h4>
+              <p><strong>Budi Utomo (fase akhir), Parindra, Gerindo, dan GAPI</strong> (yang menuntut semboyan <em>"Indonesia Berparlemen"</em>).</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 3. HALAMAN VIDEO PEMBELAJARAN ==================== -->
+    <section id="page-video" class="page-section">
+      <div class="section-header">
+        <div>
+          <h2>Video Pembelajaran &amp; Alur Pergerakan</h2>
+          <p>Putar video edukasi sejarah di kelas atau gunakan Mode Fallback Offline jika koneksi sekolah terganggu.</p>
+        </div>
+      </div>
+
+      <div class="video-mode-bar">
+        <div style="display:flex; align-items:center; gap:10px; font-weight:700;">
+          <span class="status-dot status-online" id="netStatusDot"></span>
+          <span id="netStatusText">Status Perangkat: Siap Putar (Online)</span>
+        </div>
+        <div style="display:flex; gap:10px; flex-wrap:wrap;">
+          <button class="subtab-btn active" id="btnModeVideo" onclick="setVideoMode('video')">Pemutar Video YouTube</button>
+          <button class="subtab-btn" id="btnModeOffline" onclick="setVideoMode('offline')">Mode Fallback Offline (Infografis 1908–1928)</button>
+        </div>
+      </div>
+
+      <!-- MODE VIDEO YOUTUBE -->
+      <div id="videoOnlineView" class="video-layout">
+        <div class="video-stage">
+          <div class="video-embed-wrap" id="videoEmbedWrap">
+            <iframe id="ytIframe" title="Pemutar Video Pembelajaran Sejarah" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen style="display:none;"></iframe>
+            <div class="video-placeholder-overlay" id="videoPlaceholder">
+              <svg width="64" height="64" viewBox="0 0 24 24" fill="none" stroke="#C59B27" stroke-width="1.8"><rect x="2" y="4" width="20" height="16" rx="3"/><polygon points="10 8.5 16 12 10 15.5 10 8.5" fill="#C59B27"/></svg>
+              <h3 id="placeholderTitle" style="color:#FBF3D5; font-size:1.15rem;"></h3>
+              <p id="placeholderDesc" style="max-width:520px; font-size:0.88rem; color:#FAF6F0;"></p>
+              <div style="display:flex; gap:10px; flex-wrap:wrap; justify-content:center;">
+                <a id="ytSearchLink" href="https://www.youtube.com/results?search_query=materi+sejarah+pergerakan+nasional+kelas+11" target="_blank" rel="noopener noreferrer" style="text-decoration:none;">
+                  <button type="button" class="btn-gold">Cari Video Ini di YouTube ↗</button>
+                </a>
+                <button type="button" class="btn-outline" style="background:rgba(255,255,255,0.12); color:#FFF; border-color:#FBF3D5;" onclick="setVideoMode('offline')">
+                  Buka Infografis Offline
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <div class="video-url-bar">
+            <input type="text" id="ytUrlInput" class="smart-input" placeholder="Tempel tautan/ID YouTube pilihan guru (misal: https://youtu.be/...)" />
+            <button class="btn-primary" onclick="applyCustomYouTube()">Muat ke Layar</button>
+          </div>
+
+          <div class="observation-box">
+            <h4 style="color:var(--maroon);">Lembar Pengamatan Siswa (Diskusi Kelas):</h4>
+            <p id="obsTopicLabel" style="font-size:0.86rem; color:var(--brown-soft); margin-top:4px;"></p>
+            <ul id="obsPointsList"></ul>
+          </div>
+        </div>
+
+        <div>
+          <h3 style="margin-bottom:12px; color:var(--maroon);">Daftar Putar Video Edukasi (3 Topik)</h3>
+          <div class="playlist-list" id="playlistList"></div>
+        </div>
+      </div>
+
+      <!-- MODE FALLBACK OFFLINE: INFOGRAFIS ALUR 1908-1928 -->
+      <div id="videoOfflineView" class="infographic-board" style="display:none;">
+        <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:12px; border-bottom:3px solid var(--gold); padding-bottom:14px;">
+          <div>
+            <span class="badge badge-maroon">100% OFFLINE READY</span>
+            <h3 style="font-size:1.5rem; color:var(--maroon); margin-top:6px;">Infografis Alur Pergerakan Nasional Indonesia (1908–1928)</h3>
+            <p style="color:var(--brown-soft); font-size:0.92rem;">Peta visual berurutan berbasis SVG/HTML untuk pembelajaran Smartboard tanpa koneksi internet.</p>
+          </div>
+          <button class="btn-outline" onclick="setVideoMode('video')">Kembali ke Pemutar Video</button>
+        </div>
+
+        <!-- Diagram Alur SVG -->
+        <div style="margin-top:20px; overflow-x:auto;">
+          <svg viewBox="0 0 1100 185" style="width:100%; min-width:760px; height:auto; display:block;" aria-label="Diagram Alur Pergerakan Nasional">
+            <line x1="80" y1="88" x2="1020" y2="88" stroke="#C59B27" stroke-width="6" stroke-dasharray="10 6" />
+            <!-- Node 1 -->
+            <circle cx="95" cy="88" r="26" fill="#8B1E1E" stroke="#C59B27" stroke-width="4" />
+            <text x="95" y="94" text-anchor="middle" fill="#FFF" font-family="Poppins" font-weight="700" font-size="14">1901</text>
+            <text x="95" y="138" text-anchor="middle" fill="#3E2723" font-family="Poppins" font-weight="700" font-size="14">Politik Etis</text>
+            <!-- Node 2 -->
+            <circle cx="275" cy="88" r="26" fill="#8B1E1E" stroke="#C59B27" stroke-width="4" />
+            <text x="275" y="94" text-anchor="middle" fill="#FFF" font-family="Poppins" font-weight="700" font-size="14">1908</text>
+            <text x="275" y="138" text-anchor="middle" fill="#3E2723" font-family="Poppins" font-weight="700" font-size="14">Budi Utomo</text>
+            <!-- Node 3 -->
+            <circle cx="455" cy="88" r="26" fill="#8B1E1E" stroke="#C59B27" stroke-width="4" />
+            <text x="455" y="94" text-anchor="middle" fill="#FFF" font-family="Poppins" font-weight="700" font-size="14">1912</text>
+            <text x="455" y="138" text-anchor="middle" fill="#3E2723" font-family="Poppins" font-weight="700" font-size="14">SI &amp; Indische Partij</text>
+            <!-- Node 4 -->
+            <circle cx="645" cy="88" r="26" fill="#8B1E1E" stroke="#C59B27" stroke-width="4" />
+            <text x="645" y="94" text-anchor="middle" fill="#FFF" font-family="Poppins" font-weight="700" font-size="14">1925</text>
+            <text x="645" y="138" text-anchor="middle" fill="#3E2723" font-family="Poppins" font-weight="700" font-size="14">Perhimpunan Indonesia</text>
+            <!-- Node 5 -->
+            <circle cx="830" cy="88" r="26" fill="#8B1E1E" stroke="#C59B27" stroke-width="4" />
+            <text x="830" y="94" text-anchor="middle" fill="#FFF" font-family="Poppins" font-weight="700" font-size="14">1927</text>
+            <text x="830" y="138" text-anchor="middle" fill="#3E2723" font-family="Poppins" font-weight="700" font-size="14">PNI (Soekarno)</text>
+            <!-- Node 6 -->
+            <circle cx="1010" cy="88" r="32" fill="#C59B27" stroke="#8B1E1E" stroke-width="4" />
+            <text x="1010" y="94" text-anchor="middle" fill="#3E2723" font-family="Poppins" font-weight="800" font-size="14">1928</text>
+            <text x="1010" y="142" text-anchor="middle" fill="#8B1E1E" font-family="Poppins" font-weight="800" font-size="15">Sumpah Pemuda</text>
+          </svg>
+        </div>
+
+        <div class="flow-timeline">
+          <div class="flow-step highlightable" onclick="toggleHighlight(this)">
+            <span class="flow-year">1901 – 1905</span>
+            <h4>Benih Kesadaran Modern</h4>
+            <p>Politik Etis melahirkan kaum terpelajar, sementara kemenangan Jepang atas Rusia (1905) memicu keyakinan bahwa bangsa Asia sanggup bangkit.</p>
+          </div>
+          <div class="flow-step highlightable" onclick="toggleHighlight(this)">
+            <span class="flow-year">20 Mei 1908</span>
+            <h4>Kebangkitan Nasional (Budi Utomo)</h4>
+            <p>Mahasiswa STOVIA membentuk organisasi modern pertama berfokus pada pendidikan &amp; budaya sebagai tonggak awal era pergerakan.</p>
+          </div>
+          <div class="flow-step highlightable" onclick="toggleHighlight(this)">
+            <span class="flow-year">1911 – 1912</span>
+            <h4>Gerakan Massa &amp; Politik Pertama</h4>
+            <p>Sarekat Islam menghimpun kekuatan ekonomi rakyat secara luas, sedangkan Indische Partij (Tiga Serangkai) berani menuntut kemerdekaan politik.</p>
+          </div>
+          <div class="flow-step highlightable" onclick="toggleHighlight(this)">
+            <span class="flow-year">1922 – 1925</span>
+            <h4>Fase Radikal &amp; Diplomasi Global</h4>
+            <p>Perhimpunan Indonesia di Belanda mempopulerkan nama "Indonesia" dan prinsip non-kooperatif serta berdikari di kancah internasional.</p>
+          </div>
+          <div class="flow-step highlightable" onclick="toggleHighlight(this)">
+            <span class="flow-year">4 Juli 1927</span>
+            <h4>Konsolidasi Nasionalis (PNI)</h4>
+            <p>Ir. Soekarno mendirikan PNI dengan semangat Marhaenisme dan penggalangan massa nasional guna menuntut Indonesia Merdeka sepenuhnya.</p>
+          </div>
+          <div class="flow-step highlightable" onclick="toggleHighlight(this)">
+            <span class="flow-year">28 Oktober 1928</span>
+            <h4>Puncak Persatuan: Sumpah Pemuda</h4>
+            <p>Organisasi pemuda kedaerahan meleburkan diri dalam ikrar Satu Tanah Air, Satu Bangsa, dan Satu Bahasa Indonesia, diiringi lagu <em>Indonesia Raya</em>.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 4. HALAMAN KUIS INTERAKTIF (HOTS) ==================== -->
+    <section id="page-kuis" class="page-section">
+      <div class="section-header">
+        <div>
+          <h2>Kuis Interaktif: Uji Pemahaman &amp; Analisis HOTS</h2>
+          <p>10 soal pilihan ganda (A–E) untuk kompetisi kelompok atau evaluasi individu langsung di layar Smartboard.</p>
+        </div>
+      </div>
+
+      <div class="quiz-setup-card" id="quizSetupBox">
+        <label for="quizParticipantName" style="font-weight:700; display:block; margin-bottom:8px;">Nama Siswa / Kelompok:</label>
+        <div style="display:flex; gap:12px; flex-wrap:wrap;">
+          <input type="text" id="quizParticipantName" class="smart-input" placeholder="Ketik nama siswa atau pilih kelompok di bawah..." value="Kelompok 1" />
+          <button class="btn-primary" onclick="startNewQuiz()">Mulai / Ulang Kuis</button>
+        </div>
+        <div class="quick-chips">
+          <button class="chip-btn selected" onclick="selectGroupChip(this, 'Kelompok 1')">Kelompok 1</button>
+          <button class="chip-btn" onclick="selectGroupChip(this, 'Kelompok 2')">Kelompok 2</button>
+          <button class="chip-btn" onclick="selectGroupChip(this, 'Kelompok 3')">Kelompok 3</button>
+          <button class="chip-btn" onclick="selectGroupChip(this, 'Kelompok 4')">Kelompok 4</button>
+          <button class="chip-btn" onclick="selectGroupChip(this, 'Kelompok 5')">Kelompok 5</button>
+        </div>
+      </div>
+
+      <div id="quizPlayArea">
+        <div class="quiz-progress-wrap">
+          <div>
+            <span class="badge badge-maroon" id="quizCounterBadge">Soal 1 dari 10</span>
+            <span class="badge badge-gold" id="quizCategoryBadge">Kategori: Analisis HOTS</span>
+          </div>
+          <div class="quiz-dots" id="quizDots"></div>
+        </div>
+
+        <div class="quiz-card">
+          <p class="question-text" id="quizQuestionText"></p>
+          <div class="options-list" id="quizOptionsList"></div>
+
+          <div class="feedback-panel" id="quizFeedback">
+            <h4 id="feedbackHeading"></h4>
+            <p id="feedbackText" style="margin-top:6px;"></p>
+            <div style="margin-top:14px;">
+              <button class="btn-primary" id="btnNextQuestion" onclick="nextQuestion()">Soal Berikutnya →</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div id="quizResultArea" class="quiz-result-box" style="display:none;">
+        <span class="badge badge-gold" id="resultParticipantBadge"></span>
+        <h2 style="margin-top:10px; color:var(--maroon);">Hasil Kuis Pergerakan Nasional</h2>
+        <div class="score-circle">
+          <span class="big-score" id="resultScoreVal">0</span>
+          <span style="font-size:0.8rem;">SKOR AKHIR</span>
+        </div>
+        <h3 id="resultPredicate" style="color:var(--maroon); font-size:1.35rem;"></h3>
+        <p id="resultSummary" style="margin:8px 0 22px; color:var(--brown-soft);"></p>
+        <div style="display:flex; gap:14px; justify-content:center; flex-wrap:wrap;">
+          <button class="btn-primary" onclick="startNewQuiz()">Ulangi Kuis</button>
+          <button class="btn-gold" onclick="navigateTo('evaluasi')">Lihat Rekap di Evaluasi →</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 5. HALAMAN EVALUASI & REFLEKSI ==================== -->
+    <section id="page-evaluasi" class="page-section">
+      <div class="print-header">
+        <h2>LAPORAN HASIL BELAJAR &amp; REFLEKSI SEJARAH KELAS XI (FASE F)</h2>
+        <p>SMA Negeri 2 Pangkep — Guru Mata Pelajaran: Muhammad Tahir, S.Pd</p>
+      </div>
+
+      <div class="section-header no-print">
+        <div>
+          <h2>Evaluasi Hasil Belajar &amp; Papan Refleksi Digital</h2>
+          <p>Rekap skor kuis dan refleksi nilai perjuangan tersimpan otomatis di browser kelas.</p>
+        </div>
+        <div style="display:flex; gap:10px; flex-wrap:wrap;">
+          <button class="btn-outline" onclick="openResetModal()">Reset Data</button>
+          <button class="btn-primary" onclick="window.print()">Cetak / Simpan PDF</button>
+        </div>
+      </div>
+
+      <div class="kpi-grid">
+        <div class="kpi-card">
+          <div class="kpi-val" id="kpiTotal">0</div>
+          <div>Peserta / Kelompok</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-val" id="kpiAvg">0</div>
+          <div>Rata-Rata Skor</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-val" id="kpiMax">0</div>
+          <div>Skor Tertinggi</div>
+        </div>
+      </div>
+
+      <div class="eval-grid">
+        <!-- Rekap Skor Kuis -->
+        <div class="card">
+          <h3 style="color:var(--maroon); margin-bottom:14px;">Rekap Nilai Kuis Kelas</h3>
+          <div class="compare-table-wrap" style="margin-bottom:0;">
+            <table class="history-table">
+              <thead>
+                <tr>
+                  <th>No</th>
+                  <th>Nama Siswa / Kelompok</th>
+                  <th>Benar</th>
+                  <th>Skor</th>
+                  <th>Predikat</th>
+                  <th>Waktu</th>
+                </tr>
+              </thead>
+              <tbody id="scoreTableBody"></tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- Form Refleksi Nilai Perjuangan -->
+        <div class="card">
+          <h3 style="color:var(--maroon);">Refleksi Nilai Perjuangan (Diskusi Kelas)</h3>
+          <p style="color:var(--brown-soft); font-size:0.9rem; margin-bottom:16px;">
+            Pilih pertanyaan refleksi di bawah ini untuk didiskusikan bersama di depan kelas, lalu tempelkan gagasan kalian ke Papan Refleksi Digital.
+          </p>
+
+          <div style="display:grid; gap:12px; margin-bottom:16px;">
+            <div style="display:flex; gap:10px; flex-wrap:wrap;">
+              <button class="chip-btn selected" onclick="selectReflectionPrompt(0, this)">Pertanyaan 1: Nilai Pelajar Masa Kini</button>
+              <button class="chip-btn" onclick="selectReflectionPrompt(1, this)">Pertanyaan 2: Persatuan di SMAN 2 Pangkep</button>
+              <button class="chip-btn" onclick="selectReflectionPrompt(2, this)">Pertanyaan 3: Peran Strategis Pelajar</button>
+            </div>
+            <div id="activePromptBox" style="padding:14px 18px; background:var(--gold-light); border-left:5px solid var(--maroon); border-radius:12px; font-weight:700;"></div>
+          </div>
+
+          <div style="display:grid; gap:12px;" class="no-print">
+            <input type="text" id="reflectAuthor" class="smart-input" placeholder="Nama Siswa / Kelompok (contoh: Kelompok 2 - XI Merdeka 1)" />
+            <div class="quick-chips" style="margin-top:0;">
+              <span style="font-size:0.84rem; font-weight:700; align-self:center;">Tambah Kata Kunci Nilai:</span>
+              <button type="button" class="chip-btn" onclick="appendReflectionTag('Persatuan & Toleransi')">+ Persatuan</button>
+              <button type="button" class="chip-btn" onclick="appendReflectionTag('Semangat Literasi & Belajar')">+ Literasi</button>
+              <button type="button" class="chip-btn" onclick="appendReflectionTag('Gotong Royong')">+ Gotong Royong</button>
+              <button type="button" class="chip-btn" onclick="appendReflectionTag('Berdikari & Kreatif')">+ Berdikari</button>
+            </div>
+            <textarea id="reflectText" class="smart-input" style="min-height:110px; padding-top:14px;" placeholder="Tuliskan kesimpulan atau refleksi kalian di sini..."></textarea>
+            <div>
+              <button class="btn-primary" onclick="submitReflection()">Tempel ke Papan Refleksi Digital</button>
+            </div>
+          </div>
+
+          <h4 style="margin-top:24px; color:var(--maroon);">Papan Refleksi Digital (Wall of Reflection)</h4>
+          <div class="reflection-wall" id="reflectionWall"></div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="app-footer">
+    <strong>Sejarah Interaktif: Menjelajahi Masa Lalu</strong> • Sejarah Kelas XI (Fase F) • SMA Negeri 2 Pangkep (Muhammad Tahir, S.Pd) • Mode Aplikasi Tunggal Offline-Ready
+  </footer>
+
+  <!-- ================= CATATAN SMARTBOARD GURU (DRAWER) ================= -->
+  <aside class="notes-drawer" id="notesDrawer" aria-label="Catatan Cepat Smartboard">
+    <div class="notes-header">
+      <span>Catatan Smartboard Guru</span>
+      <button onclick="toggleNotesDrawer()" style="background:transparent; color:#FFF; font-size:1.1rem; padding:4px 8px;">✕</button>
+    </div>
+    <textarea id="teacherNotesInput" class="notes-textarea" placeholder="Tulis poin penekanan, kata kunci diskusi, atau tugas kelas di sini (tersimpan otomatis)..."></textarea>
+    <div style="padding:10px 14px; background:var(--cream); display:flex; justify-content:space-between; align-items:center;">
+      <span style="font-size:0.75rem; color:var(--brown-soft);">Tersimpan otomatis</span>
+      <button class="chip-btn" style="min-height:38px; padding:4px 12px;" onclick="clearTeacherNotes()">Bersihkan</button>
+    </div>
+  </aside>
+
+  <!-- ================= MODAL KONFIRMASI RESET ================= -->
+  <div class="modal-backdrop" id="resetModal">
+    <div class="modal-box">
+      <h3 style="color:var(--maroon); margin-bottom:10px;">Konfirmasi Reset Data</h3>
+      <p style="color:var(--brown-soft); margin-bottom:22px;">
+        Apakah Anda yakin ingin menghapus seluruh rekap skor kuis dan catatan Papan Refleksi dari sesi browser ini?
+      </p>
+      <div style="display:flex; gap:12px; justify-content:center; flex-wrap:wrap;">
+        <button class="btn-outline" onclick="closeResetModal()">Batal</button>
+        <button class="btn-primary" onclick="confirmResetAllData()">Ya, Reset Semua Data</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    /* =================================================================
+       DATA MATERI, ORGANISASI, TOKOH, VIDEO, KUIS & REFLEKSI
+       ================================================================= */
+    const STORAGE_KEYS = {
+      scores: 'sman2pangkep_sejarah_scores_v1',
+      reflections: 'sman2pangkep_sejarah_reflections_v1',
+      notes: 'sman2pangkep_sejarah_notes_v1',
+      videos: 'sman2pangkep_sejarah_ytlinks_v1'
+    };
+
+    const ORGANIZATIONS = [
+      {
+        id: 'bu',
+        year: '1908',
+        name: 'Budi Utomo',
+        date: '20 Mei 1908 (Jakarta / STOVIA)',
+        founders: 'Dr. Sutomo & mahasiswa STOVIA (terinspirasi dr. Wahidin Sudirohusodo)',
+        strategy: 'Kooperatif & Moderat (Sosial-Budaya & Pendidikan)',
+        goals: 'Meningkatkan derajat bangsa Jawa dan Madura melalui pengajaran, pertanian, peternakan, teknik, dan kebudayaan.',
+        impact: 'Diakui sebagai organisasi modern pertama di Indonesia; tanggal berdirinya ditetapkan sebagai Hari Kebangkitan Nasional.'
+      },
+      {
+        id: 'si',
+        year: '1911 / 1912',
+        name: 'Sarekat Islam',
+        date: '1911 (SDI di Solo) & 1912 (SI)',
+        founders: 'H. Samanhudi (pendiri SDI) dan H.O.S. Tjokroaminoto (pemimpin utama SI)',
+        strategy: 'Gerakan Massa Terbuka (Ekonomi, Sosial, Agama & Politik)',
+        goals: 'Memperkuat solidaritas pedagang pribumi menghadapi persaingan ekonomi serta meningkatkan kesejahteraan dan kesadaran politik rakyat.',
+        impact: 'Menjadi organisasi massa terbesar pertama yang menampung berbagai lapisan masyarakat, sebelum terpecah menjadi SI Putih dan SI Merah.'
+      },
+      {
+        id: 'ip',
+        year: '1912',
+        name: 'Indische Partij',
+        date: '25 Desember 1912 (Bandung)',
+        founders: 'Tiga Serangkai: E.F.E. Douwes Dekker, Dr. Tjipto Mangoenkoesoemo, dan Suwardi Suryaningrat',
+        strategy: 'Non-Kooperatif & Radikal',
+        goals: 'Menumbuhkan nasionalisme Hindia ("Hindia untuk orang Hindia") dan menuntut kemerdekaan penuh dari Belanda tanpa membeda-bedakan suku maupun agama.',
+        impact: 'Partai politik pertama yang tegas menyuarakan kemerdekaan sehingga dianggap berbahaya dan dilarang oleh pemerintah kolonial pada 1913.'
+      },
+      {
+        id: 'pi',
+        year: '1922 / 1925',
+        name: 'Perhimpunan Indonesia',
+        date: '1908 (Indische Vereeniging), berubah nama 1922/1925 di Belanda',
+        founders: 'Pelajar Indonesia di Belanda: Drs. Moh. Hatta, Nazir Dt. Pamuntjak, Ahmad Subardjo, Ali Sastroamidjojo, Iwa Kusumasumantri',
+        strategy: 'Non-Kooperatif, Zelfhelp (Berdikari) & Diplomasi Internasional',
+        goals: 'Memperjuangkan kemerdekaan Indonesia secara tegas dan memperkenalkannya ke forum dunia melalui majalah "Indonesia Merdeka".',
+        impact: 'Menjadi pusat pemikiran nasionalisme modern yang menyatukan pelajar dari seluruh Nusantara dan memengaruhi pergerakan di tanah air.'
+      },
+      {
+        id: 'pni',
+        year: '1927',
+        name: 'Partai Nasional Indonesia (PNI)',
+        date: '4 Juli 1927 (Bandung)',
+        founders: 'Ir. Soekarno, Mr. Sartono, Iskaq Tjokrohadisuryo, Budiarto, Mr. Sunario',
+        strategy: 'Non-Kooperatif & Massa Radikal (Marhaenisme)',
+        goals: 'Mencapai Indonesia Merdeka dengan kekuatan sendiri (self-help) melalui penggalangan persatuan rakyat tanpa bekerja sama dengan kolonial.',
+        impact: 'Membakar semangat kemerdekaan di berbagai daerah hingga memicu penangkapan Soekarno (pidato pembelaan "Indonesia Menggugat").'
+      },
+      {
+        id: 'pemuda',
+        year: '1912 – 1928',
+        name: 'Keagamaan, Pemuda & Sumpah Pemuda',
+        date: 'Muhammadiyah (1912), NU (1926), Kongres Pemuda II (28 Okt 1928)',
+        founders: 'KH. Ahmad Dahlan, KH. Hasyim Asy\'ari, Soegondo Djojopoespito, Moh. Yamin, W.R. Supratman',
+        strategy: 'Pendidikan, Dakwah Sosial & Persatuan Pemuda Lintas Daerah',
+        goals: 'Mencerdaskan umat, menjaga tradisi keislaman-kebangsaan, serta meleburkan organisasi pemuda daerah (Jong Java, Jong Sumatranen, Jong Celebes, dll).',
+        impact: 'Melahirkan ikrar Sumpah Pemuda 28 Oktober 1928: Satu Tanah Air, Satu Bangsa, dan Satu Bahasa Indonesia.'
+      }
+    ];
+
+    const FIGURES = [
+      {
+        id: 'sutomo',
+        name: 'Dr. Sutomo',
+        years: '1888 – 1938',
+        role: 'Pendiri Budi Utomo & Parindra',
+        avatarType: 'sutomo',
+        bio: 'Mahasiswa sekolah kedokteran STOVIA yang menggagas berdirinya Budi Utomo pada 20 Mei 1908 bersama rekan-rekannya setelah berdiskusi dengan dr. Wahidin Sudirohusodo. Kelak ia juga mendirikan Indonesische Studieclub dan Parindra.',
+        contribution: 'Memelopori gerakan organisasi modern pertama di Indonesia serta aktif dalam bidang kesehatan, pendidikan rakyat, dan koperasi.',
+        quote: '"Kemenangan perjuangan bangsa berawal dari kemauan rakyat untuk mendidik dan memajukan dirinya sendiri."'
+      },
+      {
+        id: 'tjokro',
+        name: 'H.O.S. Tjokroaminoto',
+        years: '1882 – 1934',
+        role: 'Pemimpin Utama Sarekat Islam',
+        avatarType: 'tjokro',
+        bio: 'Dijuluki pemerintah kolonial sebagai "Raja Jawa Tanpa Mahkota" karena karisma dan kemampuannya menggerakkan ratusan ribu anggota Sarekat Islam di seluruh Nusantara.',
+        contribution: 'Menjadikan Sarekat Islam sebagai gerakan massa nasional serta membina tokoh-tokoh muda bangsa (termasuk Soekarno) di rumahnya di Surabaya.',
+        quote: '"Setinggi-tinggi ilmu, semurni-murni tauhid, sepintar-pintar siasat."'
+      },
+      {
+        id: 'douwes',
+        name: 'E.F.E. Douwes Dekker',
+        years: '1879 – 1950',
+        role: 'Tiga Serangkai (Pendiri Indische Partij)',
+        avatarType: 'douwes',
+        bio: 'Memiliki nama Indonesia Danudirdja Setiabudi. Meskipun berdarah campuran Indo-Belanda, ia memihak penuh kepada rakyat Hindia dan menjadi pelopor nasionalisme politik.',
+        contribution: 'Menggagas Indische Partij dan surat kabar De Expres yang terbuka menuntut kemerdekaan Hindia dari Belanda.',
+        quote: '"Setiap orang yang mencintai tanah air Hindia dan bersedia berjuang untuk kemerdekaannya adalah saudara sebangsa."'
+      },
+      {
+        id: 'tjipto',
+        name: 'Dr. Tjipto Mangoenkoesoemo',
+        years: '1886 – 1943',
+        role: 'Tiga Serangkai (Dokter & Pejuang Radikal)',
+        avatarType: 'tjipto',
+        bio: 'Dokter lulusan STOVIA yang rela melepaskan penghargaan pemerintah kolonial demi membela rakyat kecil dan menentang ketidakadilan rasial secara terbuka.',
+        contribution: 'Aktif dalam Budi Utomo, Indische Partij, dan pengabdian kemanusiaan saat wabah pes di Malang sebelum diasingkan ke Belanda dan Banda Neira.',
+        quote: '"Kehormatan sejati seorang terpelajar adalah keberaniannya berdiri di pihak rakyat yang tertindas."'
+      },
+      {
+        id: 'kihajar',
+        name: 'Ki Hajar Dewantara',
+        years: '1889 – 1959',
+        role: 'Tiga Serangkai & Pendiri Taman Siswa',
+        avatarType: 'kihajar',
+        bio: 'Lahir sebagai R.M. Suwardi Suryaningrat. Terkenal berkat tulisannya "Als ik eens Nederlander was" (1913) yang mengkritik keras perayaan 100 tahun kemerdekaan Belanda di tanah jajahan.',
+        contribution: 'Mendirikan Perguruan Taman Siswa (1922) yang menanamkan pendidikan kebangsaan merdeka dengan semboyan Tut Wuri Handayani.',
+        quote: '"Ing Ngarsa Sung Tuladha, Ing Madya Mangun Karsa, Tut Wuri Handayani."'
+      },
+      {
+        id: 'soekarno',
+        name: 'Ir. Soekarno',
+        years: '1901 – 1970',
+        role: 'Pendiri PNI & Penggagas Marhaenisme',
+        avatarType: 'soekarno',
+        bio: 'Lulusan Technische Hoogeschool (ITB) Bandung yang dikenal sebagai orator ulung. Ia mendirikan Partai Nasional Indonesia (1927) dan menyatukan kekuatan nasionalis, agama, dan kerakyatan.',
+        contribution: 'Menegaskan strategi non-kooperatif serta menyampaikan pidato pembelaan bersejarah "Indonesia Menggugat" di pengadilan kolonial Bandung.',
+        quote: '"Berikan aku 10 pemuda, niscaya akan kuguncangkan dunia."'
+      },
+      {
+        id: 'hatta',
+        name: 'Drs. Mohammad Hatta',
+        years: '1902 – 1980',
+        role: 'Ketua Perhimpunan Indonesia & PNI Baru',
+        avatarType: 'hatta',
+        bio: 'Tokoh pemikir ekonomi dan demokrasi yang memimpin Perhimpunan Indonesia selama menempuh studi di Belanda dan menulis pledoi "Indonesia Vrij" (Indonesia Merdeka).',
+        contribution: 'Membangun diplomasi internasional untuk kemerdekaan Indonesia serta meletakkan konsep kaderisasi pendidikan politik rakyat melalui PNI Baru.',
+        quote: '"Kurang cerdas dapat diperbaiki dengan belajar, kurang cakap dapat dihilangkan dengan pengalaman, namun tidak jujur sulit diperbaiki."'
+      }
+    ];
+
+    const PLAYLIST_VIDEOS = [
+      {
+        id: 'v1',
+        title: '1. Latar Belakang & Kebangkitan Nasional 1908',
+        channel: 'Topik Kurikulum Merdeka Kelas XI',
+        duration: '± 10 Menit',
+        searchQuery: 'materi sejarah kelas 11 latar belakang pergerakan nasional budi utomo',
+        desc: 'Membahas Politik Etis, kemenangan Jepang atas Rusia 1905, dan lahirnya Budi Utomo sebagai tonggak kebangkitan nasional.',
+        points: [
+          'Mengapa kebijakan Edukasi dalam Politik Etis justru menjadi bumerang bagi pemerintah kolonial Belanda?',
+          'Jelaskan dampak psikologis kemenangan Jepang atas Rusia (1905) bagi bangsa-bangsa di Asia.',
+          'Apa peran dr. Wahidin Sudirohusodo dan Dr. Sutomo pada peristiwa 20 Mei 1908?'
+        ]
+      },
+      {
+        id: 'v2',
+        title: '2. Organisasi Pergerakan: Sarekat Islam, Indische Partij & PNI',
+        channel: 'Topik Organisasi Pergerakan Nasional',
+        duration: '± 12 Menit',
+        searchQuery: 'organisasi pergerakan nasional sarekat islam indische partij pni kelas 11',
+        desc: 'Mengulas perbedaan karakter organisasi keagamaan-ekonomi, partai politik radikal Tiga Serangkai, dan gerakan nasionalis PNI.',
+        points: [
+          'Bandingkan keanggotaan awal Budi Utomo dengan Sarekat Islam yang berhasil menarik ratusan ribu rakyat!',
+          'Mengapa pemerintah Hindia Belanda membubarkan Indische Partij dan mengasingkan Tiga Serangkai?',
+          'Apa makna semboyan "Indonesia Merdeka Sekarang" dan asas berdikari yang dibawa oleh PI serta PNI?'
+        ]
+      },
+      {
+        id: 'v3',
+        title: '3. Strategi Kooperatif vs Non-Kooperatif & Sumpah Pemuda 1928',
+        channel: 'Topik Strategi & Persatuan Pemuda',
+        duration: '± 11 Menit',
+        searchQuery: 'strategi kooperatif non kooperatif pergerakan nasional sumpah pemuda 1928',
+        desc: 'Menganalisis perubahan strategi perlawanan di era 1930-an serta proses penyatuan organisasi kedaerahan dalam Kongres Pemuda II.',
+        points: [
+          'Mengapa strategi non-kooperatif berubah menjadi kooperatif (melalui Volksraad) pada dekade 1930-an?',
+          'Bagaimana Kongres Pemuda II (1928) berhasil mengatasi perbedaan suku dan daerah?',
+          'Nilai persatuan apa yang dapat kita praktikkan di lingkungan SMA Negeri 2 Pangkep saat ini?'
+        ]
+      }
+    ];
+
+    const QUIZ_QUESTIONS = [
+      {
+        category: 'Pemahaman Konsep',
+        question: 'Pelaksanaan Politik Etis (Trias Van Deventer) di bidang edukasi pada awal abad ke-20 membawa dampak penting yang tidak diperhitungkan pemerintah kolonial Belanda, yaitu...',
+        options: [
+          'Menguatnya sistem feodalisme di kalangan raja-raja Nusantara',
+          'Lahirnya golongan terpelajar Bumiputra yang sadar akan nasib bangsanya',
+          'Menurunnya minat masyarakat Indonesia terhadap organisasi keagamaan',
+          'Terhentinya perlawanan rakyat di seluruh wilayah Hindia Belanda',
+          'Meningkatnya kesetiaan rakyat pribumi kepada Kerajaan Belanda'
+        ],
+        correct: 1,
+        explanation: 'Pendidikan Barat melalui Politik Etis melahirkan kaum terpelajar (seperti mahasiswa STOVIA) yang memahami gagasan kebangsaan dan memimpin organisasi pergerakan modern.'
+      },
+      {
+        category: 'Analisis HOTS',
+        question: 'Kemenangan Jepang atas Rusia dalam perang tahun 1904–1905 sering disebut sebagai pemicu eksternal lahirnya pergerakan nasional di Asia, termasuk Indonesia. Analisis yang paling tepat mengenai dampak peristiwa tersebut adalah...',
+        options: [
+          'Jepang langsung mengirimkan bantuan senjata kepada organisasi Budi Utomo',
+          'Rusia menyerahkan wilayah kekuasaannya di Asia Tenggara kepada Indonesia',
+          'Meruntuhkan mitos superioritas bangsa Barat dan membuktikan bangsa Asia mampu bangkit melalui modernisasi',
+          'Pemerintah Belanda menutup seluruh sekolah modern di Hindia Belanda karena takut kepada Jepang',
+          'Mendorong para tokoh Indonesia memindahkan pusat organisasi perjuangan ke Tokyo'
+        ],
+        correct: 2,
+        explanation: 'Keberhasilan Jepang membuktikan secara nyata bahwa bangsa Asia tidak selamanya kalah dari bangsa Eropa, sehingga membangkitkan rasa percaya diri bangsa terjajah.'
+      },
+      {
+        category: 'Pemahaman Konsep',
+        question: 'Sebelum berdirinya Budi Utomo pada 20 Mei 1908, terdapat seorang dokter lulusan Jawa yang berkeliling mengampanyekan pengumpulan dana beasiswa (studiefonds) bagi pelajar Bumiputra, yaitu...',
+        options: [
+          'Dr. Tjipto Mangoenkoesoemo',
+          'Dr. Wahidin Sudirohusodo',
+          'Dr. Rajiman Wedyodiningrat',
+          'Dr. Douwes Dekker',
+          'Dr. Muwardi'
+        ],
+        correct: 1,
+        explanation: 'dr. Wahidin Sudirohusodo adalah penginspirasi utama mahasiswa STOVIA (Sutomo dkk.) melalui gagasannya mengenai pentingnya pendidikan dan dana belajar bagi kaum pribumi.'
+      },
+      {
+        category: 'Analisis HOTS',
+        question: 'Sarekat Islam (SI) di bawah H.O.S. Tjokroaminoto mengalami pertumbuhan anggota yang jauh lebih cepat dan merakyat dibandingkan Budi Utomo pada masa awal. Faktor pembeda utama yang menjelaskan fenomena tersebut adalah...',
+        options: [
+          'Budi Utomo hanya bergerak di bidang militer, sedangkan SI fokus pada seni budaya',
+          'SI didukung penuh oleh pemerintah kolonial Belanda dengan subsidi dana besar',
+          'SI bersifat terbuka bagi seluruh lapisan rakyat dengan ikatan solidaritas ekonomi dan agama Islam, sedangkan Budi Utomo awalnya terbatas pada kalangan priyayi Jawa-Madura',
+          'Budi Utomo tidak memiliki tokoh pemimpin yang berpendidikan tinggi',
+          'SI hanya menerima anggota dari kalangan pengusaha Belanda dan Tionghoa'
+        ],
+        correct: 2,
+        explanation: 'Sifatnya yang terbuka lintas golongan sosial serta membela kepentingan pedagang dan rakyat kecil berlandaskan solidaritas Islam membuat Sarekat Islam segera menjadi gerakan massa.'
+      },
+      {
+        category: 'Analisis HOTS',
+        question: 'Perhatikan kutipan sejarah berikut: Pada tahun 1913, Suwardi Suryaningrat menulis artikel berjudul "Als ik eens Nederlander was" (Seandainya Aku Seorang Belanda). Tujuan kritis dari sindiran tajam dalam tulisan tersebut adalah...',
+        options: [
+          'Mengajak rakyat Hindia Belanda merayakan 100 tahun kemerdekaan Belanda dengan sukarela',
+          'Menunjukkan keinginan Suwardi Suryaningrat untuk memperoleh kewarganegaraan Belanda',
+          'Memprotes ketidakadilan Belanda yang merayakan kemerdekaannya di tanah jajahan dengan memungut dana dari rakyat yang masih terjajah',
+          'Mendukung kebijakan pemerintah kolonial membangun benteng pertahanan di Pulau Jawa',
+          'Meminta Belanda membuka lebih banyak perkebunan swasta di luar Pulau Jawa'
+        ],
+        correct: 2,
+        explanation: 'Suwardi Suryaningrat (Ki Hajar Dewantara) menyindir ironi Belanda yang merayakan kebebasan dari Prancis sementara menindas dan memeras rakyat Indonesia untuk biaya perayaan itu.'
+      },
+      {
+        category: 'Pemahaman Konsep',
+        question: 'Organisasi pelajar Indonesia di Negeri Belanda yang menerbitkan majalah "Indonesia Merdeka" serta mempopulerkan istilah "Indonesia" di forum internasional pada dekade 1920-an adalah...',
+        options: [
+          'Jong Java',
+          'Indische Sociaal-Democratische Vereeniging (ISDV)',
+          'Perhimpunan Indonesia (PI)',
+          'Gabungan Politik Indonesia (GAPI)',
+          'Partai Indonesia Raya (Parindra)'
+        ],
+        correct: 2,
+        explanation: 'Perhimpunan Indonesia (dipimpin Drs. Mohammad Hatta, Nazir Dt. Pamuntjak, Ahmad Subardjo, dkk.) menggalang solidaritas internasional bagi kemerdekaan Indonesia.'
+      },
+      {
+        category: 'Analisis HOTS',
+        question: 'Jika dibandingkan secara mendalam, kelemahan utama perjuangan bangsa Indonesia sebelum tahun 1908 yang berhasil diatasi oleh era Pergerakan Nasional adalah...',
+        options: [
+          'Kurangnya jumlah penduduk di setiap pulau Nusantara',
+          'Sifat perjuangan yang masih kedaerahan, fisik semata, dan sangat bergantung pada satu tokoh karismatik',
+          'Tidak adanya keinginan rakyat untuk melawan penjajah asing',
+          'Terlalu banyaknya partai politik yang saling bersaing di parlemen',
+          'Penggunaan teknologi komunikasi modern yang terlalu cepat berkembang'
+        ],
+        correct: 1,
+        explanation: 'Pasca-1908, perjuangan bergeser ke organisasi modern berwawasan nasional dengan sistem kaderisasi sehingga tidak mudah padam ketika satu pemimpin ditangkap atau gugur.'
+      },
+      {
+        category: 'Analisis HOTS',
+        question: 'Pada dekade 1930-an, sejumlah organisasi seperti Parindra dan Gerindo memilih menempuh strategi kooperatif dengan masuk ke dalam Volksraad (Dewan Rakyat). Keputusan taktis tersebut dilatarbelakangi oleh...',
+        options: [
+          'Keinginan para tokoh pergerakan untuk melupakan cita-cita kemerdekaan Indonesia',
+          'Penangkapan dan pengasingan tokoh-tokoh non-kooperatif oleh pemerintah kolonial sehingga organisasi perlu strategi bertahan secara konstitusional',
+          'Pemberian kemerdekaan penuh oleh Ratu Belanda melalui sidang Volksraad',
+          'Hilangnya dukungan rakyat terhadap seluruh organisasi kebangsaan',
+          'Larangan total terhadap penggunaan bahasa Indonesia dalam pertemuan resmi'
+        ],
+        correct: 1,
+        explanation: 'Tekanan represif kolonial (penangkapan Soekarno, Hatta, Sjahrir) membuat organisasi beralih ke taktik moderat/bertahan agar ruang gerak perjuangan tetap hidup.'
+      },
+      {
+        category: 'Pemahaman Konsep',
+        question: 'Partai Nasional Indonesia (PNI) yang didirikan pada 4 Juli 1927 di Bandung oleh Ir. Soekarno dan kawan-kawan menjalankan haluan non-kooperatif dengan prinsip "zelfhelp", yang artinya...',
+        options: [
+          'Menyerahkan seluruh proses kemerdekaan kepada keputusan parlemen Belanda',
+          'Mengandalkan bantuan militer negara-negara Eropa lainnya',
+          'Berjuang menolong diri sendiri dan percaya pada kekuatan bangsa sendiri tanpa bergantung kepada penjajah',
+          'Membatasi keanggotaan partai hanya bagi kalangan pegawai pemerintah kolonial',
+          'Mengutamakan pembangunan ekonomi kolonial sebelum menuntut hak politik'
+        ],
+        correct: 2,
+        explanation: 'Zelfhelp (berdikari) menegaskan bahwa kemerdekaan tidak akan diberikan oleh penjajah, melainkan harus direbut dengan kekuatan dan kemandirian bangsa Indonesia sendiri.'
+      },
+      {
+        category: 'Analisis HOTS',
+        question: 'Kongres Pemuda II tanggal 28 Oktober 1928 berhasil menyatukan pemuda dari latar belakang Jawa, Sumatra, Sulawesi, Ambon, dan daerah lainnya dalam Sumpah Pemuda. Kesimpulan nilai perjuangan yang paling tepat bagi pelajar SMA Negeri 2 Pangkep masa kini adalah...',
+        options: [
+          'Menghapus seluruh budaya dan bahasa daerah agar tercipta keseragaman mutlak',
+          'Hanya berteman dengan siswa yang berasal dari latar belakang daerah yang sama',
+          'Menempatkan persatuan bangsa di atas ego kedaerahan serta menjadikan bahasa Indonesia dan kolaborasi pelajar sebagai perekat kemajuan',
+          'Menghindari diskusi kebangsaan karena dianggap tidak relevan dengan perkembangan teknologi',
+          'Mengutamakan persaingan tidak sehat antarkelas demi meraih nilai tertinggi'
+        ],
+        correct: 2,
+        explanation: 'Sumpah Pemuda mengajarkan persatuan dalam keberagaman (Bhinneka Tunggal Ika): menghargai asal-usul daerah sambil bersatu membangun prestasi bangsa.'
+      }
+    ];
+
+    const REFLECTION_PROMPTS = [
+      '1. Nilai perjuangan apa yang paling relevan bagi pelajar SMA masa kini di era digital?',
+      '2. Bagaimana cara konkret menerapkan semangat persatuan Sumpah Pemuda di lingkungan SMA Negeri 2 Pangkep?',
+      '3. Jika kalian hidup pada masa Pergerakan Nasional (1908–1928), bidang apa (pendidikan, pers, organisasi pemuda, atau diplomasi) yang akan kalian pilih, dan mengapa?'
+    ];
+
+    /* =================================================================
+       STATE MANAGEMENT
+       ================================================================= */
+    let currentFontScale = 1;
+    let stabiloMode = false;
+    let selectedOrgId = 'bu';
+    let selectedTokohId = 'sutomo';
+    let selectedVideoIdx = 0;
+    let currentVideoMode = 'video';
+
+    let quizState = {
+      participant: 'Kelompok 1',
+      currentIdx: 0,
+      answers: Array(QUIZ_QUESTIONS.length).fill(null),
+      finished: false
+    };
+
+    let activePromptIdx = 0;
+
+    /* =================================================================
+       NAVIGASI & SMARTBOARD CONTROLS
+       ================================================================= */
+    function navigateTo(pageId) {
+      document.querySelectorAll('.page-section').forEach(sec => sec.classList.remove('active'));
+      const target = document.getElementById('page-' + pageId);
+      if (target) target.classList.add('active');
+
+      document.querySelectorAll('.nav-btn').forEach(btn => {
+        btn.classList.toggle('active', btn.dataset.page === pageId);
+      });
+
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+      if (pageId === 'evaluasi') renderEvaluationPage();
+    }
+
+    function changeFontScale(delta) {
+      currentFontScale = Math.min(1.28, Math.max(0.86, +(currentFontScale + delta).toFixed(2)));
+      document.documentElement.style.setProperty('--font-scale', currentFontScale);
+    }
+
+    function toggleFullscreen() {
+      const btnLabel = document.getElementById('fsLabel');
+      if (!document.fullscreenElement) {
+        document.documentElement.requestFullscreen?.().then(() => {
+          btnLabel.textContent = 'Keluar Penuh';
+        }).catch(() => {});
+      } else {
+        document.exitFullscreen?.().then(() => {
+          btnLabel.textContent = 'Layar Penuh';
+        }).catch(() => {});
+      }
+    }
+
+    document.addEventListener('fullscreenchange', () => {
+      const btnLabel = document.getElementById('fsLabel');
+      btnLabel.textContent = document.fullscreenElement ? 'Keluar Penuh' : 'Layar Penuh';
+    });
+
+    function toggleNotesDrawer() {
+      const drawer = document.getElementById('notesDrawer');
+      const btn = document.getElementById('btnNotesToggle');
+      drawer.classList.toggle('open');
+      btn.classList.toggle('active-tool', drawer.classList.contains('open'));
+    }
+
+    function clearTeacherNotes() {
+      const input = document.getElementById('teacherNotesInput');
+      input.value = '';
+      localStorage.removeItem(STORAGE_KEYS.notes);
+    }
+
+    /* =================================================================
+       BERANDA: ACCORDION TP
+       ================================================================= */
+    function toggleTP(triggerBtn) {
+      const item = triggerBtn.closest('.tp-item');
+      item.classList.toggle('open');
+    }
+
+    /* =================================================================
+       MATERI SEJARAH: SUBTAB, STABILO, ORGANISASI, TOKOH, STRATEGI
+       ================================================================= */
+    function switchSubtab(tabId) {
+      document.querySelectorAll('.subtab-btn[data-subtab]').forEach(b => {
+        b.classList.toggle('active', b.dataset.subtab === tabId);
+      });
+      document.querySelectorAll('.subtab-panel').forEach(p => {
+        p.classList.toggle('active', p.id === 'subtab-' + tabId);
+      });
+    }
+
+    function toggleStabiloMode() {
+      stabiloMode = !stabiloMode;
+      document.body.classList.toggle('stabilo-mode', stabiloMode);
+      const btn = document.getElementById('btnStabilo');
+      btn.innerHTML = `<span>Mode Stabilo: ${stabiloMode ? 'AKTIF' : 'OFF'}</span>`;
+      btn.style.background = stabiloMode ? 'var(--gold)' : 'var(--white)';
+      btn.style.color = 'var(--brown)';
+    }
+
+    function toggleHighlight(el) {
+      if (!stabiloMode) return;
+      el.classList.toggle('highlighted');
+    }
+
+    function clearAllHighlights() {
+      document.querySelectorAll('.highlighted').forEach(el => el.classList.remove('highlighted'));
+    }
+
+    function filterFactors(type, btn) {
+      btn.parentElement.querySelectorAll('.filter-pill').forEach(p => p.classList.remove('active'));
+      btn.classList.add('active');
+      const cols = document.querySelectorAll('#factorsContainer .factor-column');
+      cols.forEach(col => {
+        col.style.display = (type === 'all' || col.dataset.factor === type) ? 'block' : 'none';
+      });
+      document.getElementById('factorsContainer').style.gridTemplateColumns = type === 'all' ? '' : '1fr';
+    }
+
+    function filterStrategy(type, btn) {
+      btn.parentElement.querySelectorAll('.filter-pill').forEach(p => p.classList.remove('active'));
+      btn.classList.add('active');
+      const cols = document.querySelectorAll('#strategyContainer .factor-column');
+      cols.forEach(col => {
+        col.style.display = (type === 'all' || col.dataset.strategy === type) ? 'block' : 'none';
+      });
+      document.getElementById('strategyContainer').style.gridTemplateColumns = type === 'all' ? '' : '1fr';
+    }
+
+    function renderOrganizations() {
+      const timeline = document.getElementById('orgTimeline');
+      const grid = document.getElementById('orgCardsGrid');
+      const panel = document.getElementById('orgDetailPanel');
+
+      timeline.innerHTML = ORGANIZATIONS.map(org => `
+        <button class="timeline-node ${org.id === selectedOrgId ? 'active' : ''}" onclick="selectOrganization('${org.id}')">
+          <span class="year">${org.year}</span>
+          <span class="label">${org.name}</span>
+        </button>
+      `).join('');
+
+      grid.innerHTML = ORGANIZATIONS.map(org => `
+        <button class="org-card ${org.id === selectedOrgId ? 'active' : ''}" onclick="selectOrganization('${org.id}')">
+          <div>
+            <span class="badge badge-gold">${org.year}</span>
+            <h4 style="margin-top:8px; font-size:1.02rem; color:var(--maroon);">${org.name}</h4>
+          </div>
+          <p style="font-size:0.8rem; color:var(--brown-soft); margin-top:8px;">Ketuk untuk rincian →</p>
+        </button>
+      `).join('');
+
+      const activeOrg = ORGANIZATIONS.find(o => o.id === selectedOrgId) || ORGANIZATIONS[0];
+      panel.innerHTML = `
+        <span class="badge badge-maroon">${activeOrg.year}</span>
+        <h3 style="font-size:1.45rem; color:var(--maroon); margin:10px 0 14px;">${activeOrg.name}</h3>
+        <div class="detail-row">
+          <div class="detail-label">Berdiri &amp; Tempat</div>
+          <div>${activeOrg.date}</div>
+        </div>
+        <div class="detail-row">
+          <div class="detail-label">Tokoh Pendiri / Penggerak</div>
+          <div>${activeOrg.founders}</div>
+        </div>
+        <div class="detail-row">
+          <div class="detail-label">Corak Strategi</div>
+          <div>${activeOrg.strategy}</div>
+        </div>
+        <div class="detail-row">
+          <div class="detail-label">Tujuan Utama</div>
+          <div>${activeOrg.goals}</div>
+        </div>
+        <div class="detail-row" style="background:var(--gold-light); border-left:4px solid var(--gold-dark);">
+          <div class="detail-label">Peran Bersejarah</div>
+          <div>${activeOrg.impact}</div>
+        </div>
+      `;
+    }
+
+    function selectOrganization(id) {
+      selectedOrgId = id;
+      renderOrganizations();
+    }
+
+    /* Generator Avatar SVG Bergaya Sejarah Klasik */
+    function getPortraitSVG(type) {
+      const styles = {
+        sutomo: { bg: '#F2E5D0', hat: 'none', glasses: true, mustache: true, coat: '#3E2723', tie: '#8B1E1E' },
+        tjokro: { bg: '#EFE0C9', hat: 'blangkon', glasses: false, mustache: true, coat: '#2D1D1A', tie: '#C59B27' },
+        douwes: { bg: '#F3E8D8', hat: 'none', glasses: true, mustache: true, coat: '#4A342E', tie: '#8B1E1E' },
+        tjipto: { bg: '#EDE0CE', hat: 'blangkon', glasses: true, mustache: true, coat: '#3E2723', tie: '#FAF6F0' },
+        kihajar: { bg: '#F5EAD8', hat: 'peci', glasses: false, mustache: false, coat: '#4E342E', tie: '#C59B27' },
+        soekarno: { bg: '#F2E3CE', hat: 'peci', glasses: false, mustache: false, coat: '#5D4037', tie: '#8B1E1E' },
+        hatta: { bg: '#EFE3D1', hat: 'peci', glasses: true, mustache: false, coat: '#3E2723', tie: '#1F3A52' }
+      };
+      const s = styles[type] || styles.sutomo;
+      return `
+        <svg class="tokoh-avatar" viewBox="0 0 120 120" aria-hidden="true">
+          <circle cx="60" cy="60" r="56" fill="${s.bg}" />
+          <!-- Jas / Pakaian Era Pergerakan -->
+          <path d="M20 112 C22 86 38 78 60 78 C82 78 98 86 100 112 Z" fill="${s.coat}" />
+          <polygon points="52,78 60,104 68,78" fill="#FAF6F0" />
+          <polygon points="57,80 60,100 63,80" fill="${s.tie}" />
+          <!-- Leher & Wajah -->
+          <rect x="52" y="66" width="16" height="16" rx="6" fill="#D7A77F" />
+          <ellipse cx="60" cy="50" rx="19" ry="23" fill="#E0B28B" stroke="#7A5238" stroke-width="1.2" />
+          <!-- Rambut / Tutup Kepala -->
+          ${s.hat === 'peci'
+            ? `<path d="M40 37 C40 24 80 24 80 37 L78 42 H42 Z" fill="#1F1816" />`
+            : s.hat === 'blangkon'
+              ? `<path d="M39 39 C38 24 82 24 81 39 C72 34 48 34 39 39 Z" fill="#6D4C41" stroke="#C59B27" stroke-width="1.5" />`
+              : `<path d="M41 42 C41 24 79 24 79 42 C72 33 48 33 41 42 Z" fill="#3E2723" />`
+          }
+          <!-- Mata -->
+          <circle cx="52" cy="49" r="2.2" fill="#2D1D1A" />
+          <circle cx="68" cy="49" r="2.2" fill="#2D1D1A" />
+          ${s.glasses ? `
+            <circle cx="52" cy="49" r="6" fill="none" stroke="#3E2723" stroke-width="1.6" />
+            <circle cx="68" cy="49" r="6" fill="none" stroke="#3E2723" stroke-width="1.6" />
+            <line x1="58" y1="49" x2="62" y2="49" stroke="#3E2723" stroke-width="1.6" />
+          ` : ''}
+          <!-- Kumis & Senyum -->
+          ${s.mustache ? `<path d="M51 58 Q60 54 69 58" stroke="#3E2723" stroke-width="2.5" fill="none" stroke-linecap="round" />` : ''}
+          <path d="M54 63 Q60 66 66 63" stroke="#7A4933" stroke-width="1.6" fill="none" stroke-linecap="round" />
+        </svg>
+      `;
+    }
+
+    function renderFigures() {
+      const grid = document.getElementById('tokohGrid');
+      const spotlight = document.getElementById('tokohSpotlight');
+
+      grid.innerHTML = FIGURES.map(f => `
+        <button class="tokoh-card ${f.id === selectedTokohId ? 'active' : ''}" onclick="selectFigure('${f.id}')">
+          ${getPortraitSVG(f.avatarType)}
+          <div>
+            <h4 style="font-size:0.98rem; color:var(--maroon);">${f.name}</h4>
+            <p style="font-size:0.78rem; color:var(--brown-soft); font-weight:600;">${f.role}</p>
+          </div>
+        </button>
+      `).join('');
+
+      const active = FIGURES.find(f => f.id === selectedTokohId) || FIGURES[0];
+      spotlight.innerHTML = `
+        <div style="text-align:center;">
+          ${getPortraitSVG(active.avatarType)}
+          <div class="badge badge-gold" style="margin-top:10px;">${active.years}</div>
+        </div>
+        <div>
+          <span class="badge badge-maroon">${active.role}</span>
+          <h3 style="font-size:1.55rem; color:var(--maroon); margin:8px 0;">${active.name}</h3>
+          <p style="margin-bottom:10px;"><strong>Profil Singkat:</strong> ${active.bio}</p>
+          <p><strong>Kontribusi Utama:</strong> ${active.contribution}</p>
+          <div class="quote-box">${active.quote}</div>
+        </div>
+      `;
+    }
+
+    function selectFigure(id) {
+      selectedTokohId = id;
+      renderFigures();
+    }
+
+    /* =================================================================
+       HALAMAN 3: VIDEO PEMBELAJARAN & MODE FALLBACK OFFLINE
+       ================================================================= */
+    function getSavedVideoLinks() {
+      try {
+        return JSON.parse(localStorage.getItem(STORAGE_KEYS.videos) || '{}');
+      } catch {
+        return {};
+      }
+    }
+
+    function extractYouTubeId(urlOrId) {
+      const clean = (urlOrId || '').trim();
+      if (!clean) return '';
+      if (/^[a-zA-Z0-9_-]{11}$/.test(clean)) return clean;
+      const match = clean.match(/(?:youtube\.com\/(?:watch\?v=|embed\/|shorts\/)|youtu\.be\/)([a-zA-Z0-9_-]{11})/);
+      return match ? match[1] : '';
+    }
+
+    function renderVideoPlaylist() {
+      const listEl = document.getElementById('playlistList');
+      const saved = getSavedVideoLinks();
+
+      listEl.innerHTML = PLAYLIST_VIDEOS.map((vid, idx) => `
+        <button class="playlist-item ${idx === selectedVideoIdx ? 'active' : ''}" onclick="selectVideo(${idx})">
+          <div class="playlist-num">${idx + 1}</div>
+          <div>
+            <h4 style="font-size:0.95rem; color:var(--maroon);">${vid.title}</h4>
+            <p style="font-size:0.8rem; color:var(--brown-soft); margin-top:4px;">${vid.channel} • ${vid.duration}</p>
+            ${saved[vid.id] ? `<span class="badge badge-gold" style="margin-top:6px;">Video Terpasang</span>` : ''}
+          </div>
+        </button>
+      `).join('');
+
+      const active = PLAYLIST_VIDEOS[selectedVideoIdx];
+      const iframe = document.getElementById('ytIframe');
+      const placeholder = document.getElementById('videoPlaceholder');
+      const ytInput = document.getElementById('ytUrlInput');
+      const videoId = saved[active.id] || '';
+
+      ytInput.value = videoId ? `https://youtu.be/${videoId}` : '';
+
+      if (videoId && navigator.onLine) {
+        iframe.src = `https://www.youtube.com/embed/${videoId}?rel=0`;
+        iframe.style.display = 'block';
+        placeholder.style.display = 'none';
+      } else {
+        iframe.removeAttribute('src');
+        iframe.style.display = 'none';
+        placeholder.style.display = 'flex';
+        document.getElementById('placeholderTitle').textContent = active.title;
+        document.getElementById('placeholderDesc').textContent = !navigator.onLine
+          ? 'Perangkat sedang offline. Silakan tekan tombol "Buka Infografis Offline" untuk melanjutkan pembelajaran tanpa internet.'
+          : `${active.desc} Tempel tautan YouTube pilihan guru pada kolom di bawah layar untuk memutar video di Smartboard.`;
+        document.getElementById('ytSearchLink').href = `https://www.youtube.com/results?search_query=${encodeURIComponent(active.searchQuery)}`;
+      }
+
+      document.getElementById('obsTopicLabel').textContent = `Fokus Pengamatan — ${active.title}`;
+      document.getElementById('obsPointsList').innerHTML = active.points.map(p => `<li>${p}</li>`).join('');
+    }
+
+    function selectVideo(idx) {
+      selectedVideoIdx = idx;
+      renderVideoPlaylist();
+    }
+
+    function applyCustomYouTube() {
+      const raw = document.getElementById('ytUrlInput').value;
+      const vidId = extractYouTubeId(raw);
+      if (!vidId) {
+        document.getElementById('ytUrlInput').placeholder = 'Format tautan YouTube tidak valid — coba salin ulang URL video';
+        document.getElementById('ytUrlInput').value = '';
+        return;
+      }
+      const saved = getSavedVideoLinks();
+      saved[PLAYLIST_VIDEOS[selectedVideoIdx].id] = vidId;
+      localStorage.setItem(STORAGE_KEYS.videos, JSON.stringify(saved));
+      renderVideoPlaylist();
+    }
+
+    function setVideoMode(mode) {
+      currentVideoMode = mode;
+      document.getElementById('videoOnlineView').style.display = mode === 'video' ? 'grid' : 'none';
+      document.getElementById('videoOfflineView').style.display = mode === 'offline' ? 'block' : 'none';
+      document.getElementById('btnModeVideo').classList.toggle('active', mode === 'video');
+      document.getElementById('btnModeOffline').classList.toggle('active', mode === 'offline');
+    }
+
+    function updateNetworkIndicator() {
+      const dot = document.getElementById('netStatusDot');
+      const txt = document.getElementById('netStatusText');
+      if (navigator.onLine) {
+        dot.className = 'status-dot status-online';
+        txt.textContent = 'Status Perangkat: Online (Siap Memutar YouTube)';
+      } else {
+        dot.className = 'status-dot status-offline';
+        txt.textContent = 'Status Perangkat: Offline — Disarankan Mode Infografis Alur 1908–1928';
+        setVideoMode('offline');
+      }
+      renderVideoPlaylist();
+    }
+
+    window.addEventListener('online', updateNetworkIndicator);
+    window.addEventListener('offline', updateNetworkIndicator);
+
+    /* =================================================================
+       HALAMAN 4: KUIS INTERAKTIF (10 SOAL PILIHAN GANDA & HOTS)
+       ================================================================= */
+    function selectGroupChip(btn, label) {
+      document.querySelectorAll('#quizSetupBox .chip-btn').forEach(c => c.classList.remove('selected'));
+      btn.classList.add('selected');
+      document.getElementById('quizParticipantName').value = label;
+    }
+
+    function startNewQuiz() {
+      const nameInput = document.getElementById('quizParticipantName').value.trim();
+      quizState = {
+        participant: nameInput || 'Kelompok Kelas XI',
+        currentIdx: 0,
+        answers: Array(QUIZ_QUESTIONS.length).fill(null),
+        finished: false
+      };
+      document.getElementById('quizPlayArea').style.display = 'block';
+      document.getElementById('quizResultArea').style.display = 'none';
+      renderQuizQuestion();
+    }
+
+    function renderQuizQuestion() {
+      const idx = quizState.currentIdx;
+      const q = QUIZ_QUESTIONS[idx];
+      const chosen = quizState.answers[idx];
+      const letters = ['A', 'B', 'C', 'D', 'E'];
+
+      document.getElementById('quizCounterBadge').textContent = `Soal ${idx + 1} dari ${QUIZ_QUESTIONS.length}`;
+      document.getElementById('quizCategoryBadge').textContent = `Kategori: ${q.category}`;
+      document.getElementById('quizQuestionText').textContent = q.question;
+
+      // Dots
+      document.getElementById('quizDots').innerHTML = QUIZ_QUESTIONS.map((_, i) => {
+        let cls = 'q-dot';
+        if (i === idx) cls += ' current';
+        else if (quizState.answers[i] !== null) {
+          cls += quizState.answers[i] === QUIZ_QUESTIONS[i].correct ? ' correct' : ' wrong';
+        }
+        return `<button class="${cls}" onclick="jumpToQuestion(${i})">${i + 1}</button>`;
+      }).join('');
+
+      // Options A-E
+      document.getElementById('quizOptionsList').innerHTML = q.options.map((opt, optIdx) => {
+        let cls = 'option-btn';
+        if (chosen !== null) {
+          if (optIdx === q.correct) cls += ' opt-correct';
+          else if (optIdx === chosen) cls += ' opt-wrong';
+        }
+        return `
+          <button class="${cls}" ${chosen !== null ? 'disabled' : ''} onclick="answerQuestion(${optIdx})">
+            <span class="opt-letter">${letters[optIdx]}</span>
+            <span>${opt}</span>
+          </button>
+        `;
+      }).join('');
+
+      const fb = document.getElementById('quizFeedback');
+      const nextBtn = document.getElementById('btnNextQuestion');
+      if (chosen !== null) {
+        const isCorrect = chosen === q.correct;
+        fb.className = `feedback-panel show ${isCorrect ? 'is-correct' : 'is-wrong'}`;
+        document.getElementById('feedbackHeading').textContent = isCorrect
+          ? 'Tepat Sekali! Jawaban Benar'
+          : `Kurang Tepat — Jawaban yang benar adalah ${letters[q.correct]}`;
+        document.getElementById('feedbackText').textContent = `Pembahasan: ${q.explanation}`;
+        nextBtn.textContent = idx === QUIZ_QUESTIONS.length - 1 ? 'Lihat Skor Akhir →' : 'Soal Berikutnya →';
+      } else {
+        fb.className = 'feedback-panel';
+      }
+    }
+
+    function jumpToQuestion(i) {
+      quizState.currentIdx = i;
+      renderQuizQuestion();
+    }
+
+    function answerQuestion(optIdx) {
+      if (quizState.answers[quizState.currentIdx] !== null) return;
+      quizState.answers[quizState.currentIdx] = optIdx;
+      renderQuizQuestion();
+    }
+
+    function nextQuestion() {
+      if (quizState.currentIdx < QUIZ_QUESTIONS.length - 1) {
+        quizState.currentIdx++;
+        renderQuizQuestion();
+      } else {
+        finishQuiz();
+      }
+    }
+
+    function getPredicate(score) {
+      if (score >= 90) return 'Sangat Baik (Pelopor Bangsa Teladan)';
+      if (score >= 75) return 'Baik (Aktivis Pergerakan)';
+      if (score >= 60) return 'Cukup (Penggerak Pemula)';
+      return 'Perlu Pendalaman Materi';
+    }
+
+    function finishQuiz() {
+      const correctCount = quizState.answers.reduce((sum, ans, idx) => {
+        return sum + (ans === QUIZ_QUESTIONS[idx].correct ? 1 : 0);
+      }, 0);
+      const score = Math.round((correctCount / QUIZ_QUESTIONS.length) * 100);
+      const predicate = getPredicate(score);
+
+      // Simpan ke localStorage
+      const currentParticipant = document.getElementById('quizParticipantName').value.trim() || quizState.participant;
+      const scores = getStoredScores();
+      scores.unshift({
+        name: currentParticipant,
+        correct: correctCount,
+        total: QUIZ_QUESTIONS.length,
+        score,
+        predicate,
+        time: new Date().toLocaleTimeString('id-ID', { hour: '2-digit', minute: '2-digit' })
+      });
+      localStorage.setItem(STORAGE_KEYS.scores, JSON.stringify(scores));
+
+      document.getElementById('quizPlayArea').style.display = 'none';
+      document.getElementById('quizResultArea').style.display = 'block';
+      document.getElementById('resultParticipantBadge').textContent = currentParticipant;
+      document.getElementById('resultScoreVal').textContent = score;
+      document.getElementById('resultPredicate').textContent = predicate;
+      document.getElementById('resultSummary').textContent = `Anda menjawab benar ${correctCount} dari ${QUIZ_QUESTIONS.length} soal. Hasil telah direkam di halaman Evaluasi.`;
+    }
+
+    /* =================================================================
+       HALAMAN 5: EVALUASI & PAPAN REFLEKSI DIGITAL
+       ================================================================= */
+    function getStoredScores() {
+      try {
+        return JSON.parse(localStorage.getItem(STORAGE_KEYS.scores) || '[]');
+      } catch {
+        return [];
+      }
+    }
+
+    function getStoredReflections() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEYS.reflections);
+        if (raw !== null) return JSON.parse(raw);
+        // Contoh awal agar papan refleksi langsung informatif saat dibuka pertama kali
+        const starter = [
+          {
+            author: 'Contoh Diskusi — XI Fase F',
+            prompt: REFLECTION_PROMPTS[0],
+            text: 'Semangat belajar dan literasi dari kaum terpelajar 1908 mengajarkan kami untuk bijak menyaring informasi dan aktif berkarya positif di era digital.',
+            time: 'Sesi Kelas'
+          }
+        ];
+        localStorage.setItem(STORAGE_KEYS.reflections, JSON.stringify(starter));
+        return starter;
+      } catch {
+        return [];
+      }
+    }
+
+    function selectReflectionPrompt(idx, btn) {
+      activePromptIdx = idx;
+      btn.parentElement.querySelectorAll('.chip-btn').forEach(b => b.classList.remove('selected'));
+      btn.classList.add('selected');
+      document.getElementById('activePromptBox').textContent = REFLECTION_PROMPTS[idx];
+    }
+
+    function appendReflectionTag(tagText) {
+      const box = document.getElementById('reflectText');
+      box.value = box.value.trim() ? `${box.value.trim()} — [${tagText}]` : `[${tagText}] `;
+      box.focus();
+    }
+
+    function submitReflection() {
+      const authorEl = document.getElementById('reflectAuthor');
+      const textEl = document.getElementById('reflectText');
+      const text = textEl.value.trim();
+      if (!text) {
+        textEl.focus();
+        textEl.placeholder = 'Mohon isi pesan refleksi terlebih dahulu sebelum ditempel...';
+        return;
+      }
+
+      const items = getStoredReflections();
+      items.unshift({
+        author: authorEl.value.trim() || 'Siswa SMA Negeri 2 Pangkep',
+        prompt: REFLECTION_PROMPTS[activePromptIdx],
+        text,
+        time: new Date().toLocaleTimeString('id-ID', { hour: '2-digit', minute: '2-digit' })
+      });
+      localStorage.setItem(STORAGE_KEYS.reflections, JSON.stringify(items));
+      textEl.value = '';
+      renderEvaluationPage();
+    }
+
+    function deleteReflection(index) {
+      const items = getStoredReflections();
+      items.splice(index, 1);
+      localStorage.setItem(STORAGE_KEYS.reflections, JSON.stringify(items));
+      renderEvaluationPage();
+    }
+
+    function renderEvaluationPage() {
+      const scores = getStoredScores();
+      const total = scores.length;
+      const avg = total ? Math.round(scores.reduce((a, b) => a + b.score, 0) / total) : 0;
+      const max = total ? Math.max(...scores.map(s => s.score)) : 0;
+
+      document.getElementById('kpiTotal').textContent = total;
+      document.getElementById('kpiAvg').textContent = avg;
+      document.getElementById('kpiMax').textContent = max;
+
+      const tbody = document.getElementById('scoreTableBody');
+      if (total === 0) {
+        tbody.innerHTML = `<tr><td colspan="6" style="text-align:center; padding:26px; color:var(--brown-soft);">Belum ada hasil kuis yang terekam. Silakan kerjakan Kuis HOTS terlebih dahulu.</td></tr>`;
+      } else {
+        tbody.innerHTML = scores.map((s, idx) => `
+          <tr>
+            <td>${idx + 1}</td>
+            <td><strong>${escapeHtml(s.name)}</strong></td>
+            <td>${s.correct} / ${s.total}</td>
+            <td><span class="badge badge-maroon">${s.score}</span></td>
+            <td>${escapeHtml(s.predicate)}</td>
+            <td>${escapeHtml(s.time)}</td>
+          </tr>
+        `).join('');
+      }
+
+      document.getElementById('activePromptBox').textContent = REFLECTION_PROMPTS[activePromptIdx];
+
+      const wall = document.getElementById('reflectionWall');
+      const reflections = getStoredReflections();
+      if (reflections.length === 0) {
+        wall.innerHTML = `<p style="color:var(--brown-soft); grid-column:1/-1; text-align:center; padding:20px;">Papan refleksi masih kosong. Silakan kirim gagasan pertama kalian.</p>`;
+      } else {
+        wall.innerHTML = reflections.map((item, idx) => `
+          <div class="sticky-reflection">
+            <div>
+              <div style="font-size:0.74rem; color:var(--maroon); font-weight:700; margin-bottom:6px;">${escapeHtml(item.prompt)}</div>
+              <p style="font-size:0.92rem;">"${escapeHtml(item.text)}"</p>
+            </div>
+            <div style="display:flex; justify-content:space-between; align-items:center; border-top:1px dashed var(--cream-dark); padding-top:8px; font-size:0.78rem; color:var(--brown-soft);">
+              <span><strong>${escapeHtml(item.author)}</strong> • ${escapeHtml(item.time)}</span>
+              <button class="no-print" onclick="deleteReflection(${idx})" style="background:transparent; color:var(--danger); font-weight:700; padding:4px 8px;">Hapus</button>
+            </div>
+          </div>
+        `).join('');
+      }
+    }
+
+    function openResetModal() {
+      document.getElementById('resetModal').classList.add('open');
+    }
+
+    function closeResetModal() {
+      document.getElementById('resetModal').classList.remove('open');
+    }
+
+    function confirmResetAllData() {
+      localStorage.removeItem(STORAGE_KEYS.scores);
+      localStorage.setItem(STORAGE_KEYS.reflections, JSON.stringify([]));
+      closeResetModal();
+      renderEvaluationPage();
+    }
+
+    function escapeHtml(str) {
+      return String(str)
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#39;');
+    }
+
+    /* =================================================================
+       INISIALISASI APLIKASI
+       ================================================================= */
+    document.addEventListener('DOMContentLoaded', () => {
+      // Muat Catatan Guru
+      const notesInput = document.getElementById('teacherNotesInput');
+      notesInput.value = localStorage.getItem(STORAGE_KEYS.notes) || '';
+      notesInput.addEventListener('input', () => {
+        localStorage.setItem(STORAGE_KEYS.notes, notesInput.value);
+      });
+
+      renderOrganizations();
+      renderFigures();
+      updateNetworkIndicator();
+      renderQuizQuestion();
+      renderEvaluationPage();
+    });
+  </script>
+</body>
+</html>
